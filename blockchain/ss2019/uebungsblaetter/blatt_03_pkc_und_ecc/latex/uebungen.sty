@@ -1,0 +1,80 @@
+%% This is file `uebungen.sty' 
+\def\fileversion{0.3}
+\def\filedate{2011/10/13}
+%\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{uebungen}[\filedate\space\fileversion\space
+ Mathematische \"Ubungsbl\"atter]
+\RequirePackage{comment}
+
+\newcommand{\ML}[1]{{\phantom{#1}}}
+\newcommand{\loesg}[1]{}
+\newcommand{\optml}[1]{}
+\newcommand{\altml}[2]{#1}
+\newenvironment{solution}{}{}
+\excludecomment{solution}
+
+
+\DeclareOption{solution}{%
+    \renewcommand{\ML}[1]{{\bf #1}}
+    \renewcommand{\loesg}[1]{{\bf #1}}
+    \renewcommand{\optml}[1]{{\bf #1}}
+    \renewcommand{\altml}[2]{#2}
+    \renewenvironment{solution}{\bf}{}
+}
+\ProcessOptions\relax
+
+\RequirePackage{hyperref}
+
+
+%------------------
+% kein Einzug am Anfang eines Absatzes:
+% dafuer aber: kleiner Abstand zwischen zwei aufeinander folgende Absaetze:
+\setlength{\parskip}{1ex plus 0.5ex minus 0.2ex}
+\setlength{\parindent}{0pt}
+
+% Zaehler und Label-Feld fuer enumerate neu formatieren
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\renewcommand{\theenumii}{\arabic{enumii}}
+\renewcommand{\labelenumii}{\theenumi\theenumii)}
+%------------------
+
+% \Abbilden         Abbildungspfeil
+% \Abbildung        Abbildungspfeil
+% \Aequivalent      logisches "ist �quivalent zu"
+% \arccot           mathematische Funktion: arccot
+% \Binom{...}{...}  Binomialkoeffizient
+% \Darausfolgt      logisches "daraus folgt"
+% \Durchschnitt     mathematisches Symbol: Durchschnittsmenge
+% \EntwederOder     logisches "entweder-oder"
+% \Grad             Gradzeichen
+% \Komplement       Komplement einer Menge bzw. logisches Komplement
+% \Oder             logisches "oder"
+% \Punktevektor{xy} Vektor zwischen den Punkten x und y
+% \R{}              Menge der reellen Zahlen
+% \Ueber{...}{...}  �bereinander anordnen
+% \Und              logisches "und"
+% \Ursprung         Ursprung des Koordinatensystems
+% \Vereinigung      mathematisches Symbol: Vereinigungsmenge
+
+\newcommand{\Abbilden}{\rightarrow}
+\newcommand{\Abbildung}{\rightarrow}
+\newcommand{\Aequivalent}{\Longleftrightarrow}
+\newcommand{\arccot}{\textrm{arccot}\,}
+\newcommand{\Binom}[2]{{#1 \choose #2}}
+\newcommand{\Darausfolgt}{\Longrightarrow}
+\newcommand{\Durchschnitt}{\cap}
+\newcommand{\EntwederOder}{\oplus}
+\newcommand{\Grad}{{}^\circ}
+\newcommand{\Komplement}[1]{\overline{#1}}
+\newcommand{\Oder}{\vee}
+\newcommand{\Punktevektor}[1]{\stackrel{\rightarrow}{#1}}
+\newcommand{\R}[1]{\mathbf{R}^{#1}}
+\newcommand{\Ueber}[2]{{#1 \atop #2}}
+\newcommand{\Und}{\wedge}
+\newcommand{\Ursprung}{\mathrm{O}}
+\newcommand{\Vereinigung}{\cup}
+\endinput
+%% 
+%% End of file `uebungen.sty'.
+

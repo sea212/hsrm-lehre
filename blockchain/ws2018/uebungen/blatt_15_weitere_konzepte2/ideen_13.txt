@@ -1,0 +1,12 @@
+Lernziele:
+- Konzept von Smart Contract
+- Impl: Cryptozombies
+
+Theoretisch:
+- Was ist ein Smart Contract? (definiere)
+- Recherchieren Sie nach bestehenden Smart Contracts und extrahieren sie sich repitierende Anwendungsfälle für Smart Contracts.
+- Welche Gefahren bergen Smart Contracts?
+
+Praktisch:
+- Impl: Spielen Sie Cryptozombies durch, link zum Ergebenis abgeben
+

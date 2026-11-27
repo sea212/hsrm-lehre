@@ -1,0 +1,118 @@
+\newcommand{\blattno}{6}
+\newcommand{\bearbeitungszeit}{1 Woche}
+\newcommand{\abgabe}{Thema: Schl\"ussel und Adressen in Kryptow\"ahrungen}
+
+\input{preamble.tex}
+
+\section{Grundlagen}
+\begin{enumerate}[label=(\alph*)]
+\item Welche Funktionalität haben der private und der öffentliche Schlüssel in Bitcoin?\\
+Privater Schlüssel: Öffentlichen Schlüssel ableiten, Signieren von Transaktionen\\
+Öffentlicher Schlüssel: Adresse ableiten, Signaturen verfizieren
+\item Was ist Walletsoftware und welche Probleme löst diese?\\
+Vorlesung Kapitel 5, Folie 7 und Folien 25 ff.
+\item Was ist die Besonderheit bezüglich der Schlüsselerzeugung mit HD-Wallets?\\
+Vorlesung Kapitel 5, Folie 7 ff.
+\item Was ist eine Rohadresse?\\
+Vorlesung Kapitel 5, Folien 31 ff.
+% \textcolor{orange}{\item Besitzt ein öffentlicher Schlüssel die notwendigen Eigenschaften um als Rohadresse zu fungieren? \\Falls Ja: Warum wird dieser nicht als Rohadresse verwendet?\\ Falls Nein: Warum nicht?}
+\item Was unterscheidet eine Adresse von einer Rohadresse in Bitcoin?\\
+Vorlesung Kapitel 5, Folien 31 ff.
+\item Was lässt sich aus dem Präfix einer Bitcoinadresse erkennen?\\
+Vorlesung Kapitel 5, Folie 38, Abbildung rechts
+\end{enumerate}
+\section{Mnemonic Codes}
+Sei $M$ ein Mnemonic Wörterbuch mit 1024 Wörtern, also gilt $\#M = 1024$. Sei $wort \in M$ ein Wort aus dem Wörterbuch und $S$ ein Mnemonic Satz mit 13 Wörtern:
+\[S =_{def} (wort_{0}, wort_{1}, ..., wort_{12})\]
+Wörter dürfen mehrfach im Satz vorkommen.
+\begin{enumerate}[label=(\alph*)]
+\item{Wie viele Mnemonic Sätze lassen sich bilden?}
+\[S \in \underbrace{M \times M \times M \times ... \times M}_{13 mal} = M^{13}\]
+\[\#M^{13} = 1024^{13}\]
+\item{Die möglichen Mnemonic Sätze sollen bijektiv auf natürliche Zahlen abbilden (z.Bsp rootseed oder privater Schlüssel). Welche Bit-Länge hat eine solche Zahl?\\
+Ein Wort kodiert $10$ Bit ($log_{2}(1024) = 10$).\\
+$13$ Wörter kodieren $10 \cdot 13$ Bit $ = 130$ Bit.\\
+Oder:\\
+\[log_{2}(1024^{13}) = log_{2}(\underbrace{1024 \cdot 1024 \cdot 1024 \cdot ... \cdot 1024}_{13 mal})\]
+\[ = \underbrace{log_{2}(1024) + log_{2}(1024) + ... + log_{2}(1024)}_{13 mal}\]
+\[ = 13 \cdot log_{2}(1024) = 13 \cdot 10 = 130\] 
+}
+\end{enumerate}
+\section{Transaktionen}
+\begin{enumerate}
+\item{Erstellen Sie eine eigene Skizze, wie Guthaben im Bitcoin-Netzwerk transferiert wird. Zeigen und erläutern Sie ihre Skizze im Praktikum.\\
+Skizze: Irgendeine Art von gerichtetem, azyklischen Graphen. Siehe Vorlesung Kapitel 6, Folie 14}
+\item{Wie berechnet ein Bitcoin-Client (oder ein Bitcoin Wallet) das Guthaben für eine Bitcoinadresse? Welche Schritte sind dazu notwendig?\\
+Es müssen alle UTXO der Adresse aus der gesamten Blockchain akkumuliert werden. Wallets machen das lokal. Die Information ist nicht als "`einzelner Wert"' in der Blockchain gespeichert. Schritte: Alle Blöcke (meist schon beim Empfang über das Netzwerk) nach den UTXOs der gegebenen Adresse durchsuchen und zusammen addieren.}
+\end{enumerate}
+\section{Implementierung - Adresserzeugung}
+Diese Aufgabe ist eine Fortsetzung der Schlüsselerzeugung aus den Aufgabenblättern 4 + 5. Diesmal besteht die Aufgabe aus der Erzeugung einer gültigen Bitcoinadresse für das Bitcoin-Testnet. Aus ihrem öffentlichen Schlüssel wird eine Rohadresse und danach eine Adresse abgeleitet. Erweitern Sie hierfür Ihre Lösung aus Übungsblatt 5 (KeyManager) um folgende Funktionalitäten:\\ \\
+Lösung: Siehe Pythondatei im StudIP
+\begin{enumerate}[label=(\alph*)]
+\item Implementieren Sie eine Funktion, die aus einem öffentlichen Schlüssel eine PKH Rohadresse erzeugt.
+\item Verifizieren Sie die Korrektheit des Ergebnisses mit dem geeigneten Testvektor aus dem Anhang dieses Übungsblattes.
+\item Implementieren Sie eine Funktion, die aus einer Rohadresse und der Angabe eines Adresstyps eine Adresse erzeugt. Es reicht wenn Ihre Implementierung nur mit dem PKH Adresstyp für das Hauptnetz (Präfix \glqq 00\grqq ) und für das Testnetz (Präfix \glqq 6F\grqq ) umgehen kann. Verwenden Sie nur Base58, nicht Base58check, d.h. bilden Sie die Checksumme selbst und fügen Sie diese der Rohadresse vor der Umwandlung in eine Adresse hinzu.
+\item Verifizieren Sie die Korrektheit ihres Programms mit Hilfe der Testvektoren aus dem Anhang dieses Übungsblattes.
+\item Erzeugen Sie sich einen privaten Schlüssel und leiten Sie aus diesem (indirekt über den öffentlichen Schlüssel und die Rohadresse) eine Adresse für das Testnetz (Präfix \glqq 6F\grqq\ anstatt \glqq 00\grqq ) ab. Speichern Sie sich den privaten Schlüssel, die Rohadresse und die Adresse. Sie werden diese im nächsten Übungsblatt benötigen. 
+\item Lassen Sie sich von einem \glqq Bitcoin Testnet Faucet\grqq\ \footnote{\url{http://bitcoinfaucet.uo1.net/}} \footnote{\url{https://testnet.coinfaucet.eu/en/}} für die zuvor erzeugte Adresse Bitcoin zukommen.
+\item Überprüfen Sie den Erhalt des Guthabens in einem Blockexplorer \footnote{\url{https://live.blockcypher.com/btc-testnet/}} \footnote{\url{https://testnet.blockexplorer.com}}.
+\end{enumerate}
+
+\textit{Hinweis: Sie finden alle notwendigen Hashfunktionen in dem Paket \glqq hashlib\grqq . Achten Sie darauf das die Eingaben in die Hashfunktionen Byte-Arrays in der Big-Endian Darstellung sein müssen.\\ Base58 finden Sie im Paket \glqq base58\grqq\ \footnote{\url{https://pypi.org/project/base58/}}}
+\newpage\noindent
+\paragraph{\large{Anhang:}} \mbox{}\\ \\
+\textbf{Testvektor Rohadresse (Beschreibung):}
+\begin{enumerate}[label=(\arabic*)]
+\item Privater Schlüssel
+\item Komprimierter öffentlicher Schlüssel aus 1.
+\begin{enumerate}[label=(\roman*)]
+\item SHA256
+\begin{enumerate}[label=(\alph*)]
+\item RIPEMD160
+\end{enumerate}
+\end{enumerate}
+\item Public Key Hash
+\end{enumerate}\mbox{}\\
+\textbf{Testvektor Rohadresse (Hex-Repräsentation):}
+\begin{enumerate}[label=(\arabic*)]
+\item \texttt{cf0e61b0eba0cb5f1e87c191e5498a7e4388f49baf6c8bf5774ebd49f093f7f7}
+\item \texttt{0200305e24fc18cdd4dbd0fd09d3041067d28f2f92416bc590a8d6e7b20302f766}
+\begin{enumerate}[label=(\roman*)]
+\item \texttt{e1af55417eaefa72d7ca52a6f51bc2939176ca67cfd40d68e61b97b2f2f36239}
+\begin{enumerate}[label=(\alph*)]
+\item \texttt{9f202cd6ac489b5df49b0e0e3ef349fa6e28763f}
+\end{enumerate}
+\end{enumerate}
+\item \texttt{9f202cd6ac489b5df49b0e0e3ef349fa6e28763f}
+\end{enumerate}\mbox{}\\ \\
+\textbf{Testvektor Adresse (Beschreibung)}:
+\begin{enumerate}[label=(\arabic*)]
+\item Public Key Hash
+\item Public Key Hash mit Präfix (hier Mainnet)
+\begin{enumerate}[label=(\roman*)]
+\item SHA-256
+\begin{enumerate}[label=(\alph*)]
+\item SHA-256
+\end{enumerate}
+\end{enumerate}
+\item Public Key Hash mit Präfix und Checksumme
+\begin{enumerate}[label=(\roman*)]
+\item Bitcoinadresse (in BASE58Check, Mainnet)%TODO: Base58Check besser beschreiben
+\end{enumerate}
+\end{enumerate}\mbox{}\\
+\textbf{Testvektor Adresse aus PKH (Hex-Repräsentation):}
+\begin{enumerate}[label=(\arabic*)]
+\item \texttt{9f202cd6ac489b5df49b0e0e3ef349fa6e28763f}
+\item \texttt{009f202cd6ac489b5df49b0e0e3ef349fa6e28763f}
+\begin{enumerate}[label=(\roman*)]            %%
+\item \texttt{40bf08c272071c1e3963e352db4709a9db82ff2975cf6e82fc2953ce1ac4081e}
+\begin{enumerate}[label=(\alph*)]
+\item \texttt{a972e8b9c68898d845d24e38ac6c8c6538fd2e28c5857bf2718332a87b6838e6}
+\end{enumerate}
+\end{enumerate}
+\item \texttt{009f202cd6ac489b5df49b0e0e3ef349fa6e28763fa972e8b9}
+\begin{enumerate}[label=(\roman*)]
+\item \texttt{1FWNz53TXiizCWnPqbkkR76WkJ6QLZNxME}
+\end{enumerate}
+\end{enumerate}
+\end{document}

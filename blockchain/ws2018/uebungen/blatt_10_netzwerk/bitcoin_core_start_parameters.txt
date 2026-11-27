@@ -1,0 +1,3 @@
+bitcoind -disablewallet -debug=rpc -txindex -testnet -server -rpcuser=hsrm_btc_node_user -rpcpassword=A6Qs)TCbsjQNs}
+
+-server is optional, wird beim start von bitcoind (anstelle von bitcoin-qt) automatisch gesetzt

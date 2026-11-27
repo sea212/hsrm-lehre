@@ -1,0 +1,80 @@
+\newcommand{\blattno}{9}
+\newcommand{\bearbeitungszeit}{1 Woche}
+\newcommand{\abgabe}{Thema: Netzwerk}
+
+\input{preamble.tex}
+
+%\textcolor{orange}{ORANGE: Für Bachelor 10cp}\\
+%\textcolor{red}{RED: Für Master}
+
+
+\section{Grundlagen}
+Lösen Sie folgende Aufgaben:
+
+\begin{enumerate}[label=(\alph*)]
+\item Was kennzeichnet ein P2P Netzwerk? Welche essentiellen Probleme gilt es zu bewältigen?
+\item Welche Verfahren kennen Sie zum auffinden von Netzwerkteilnehmern?
+\item Welche qualitativen Unterschiede bestehen bei einer Verbindung zu wenigen Peers im Vergleich zu einer Verbindung zu vielen Peers?
+\item Nennen Sie einige Beispiele für Nachrichten die zwischen den Netzwerkteilnehmern versandt werden.
+\item Welche Nachrichten müssen durch das gesamte Bitcoin-Netzwerk propagiert werden?
+%\item Warum funktioniert die lose Netzwerkkopplung?
+\item Setzten Sie sich mit dem Bitcoin Core Client außeinander. \footnote{\url{https://github.com/bitcoin/bitcoin}} \footnote{\url{https://en.bitcoin.it/wiki/Bitcoin_Core}}
+\end{enumerate}
+
+\section{Implementierung - Vorbereitung}
+Die praktischen Aufgaben in diesem Übungsblatt stellen den Abschluss von Übungsblatt 4 (Schlüsselerzeugung), 6 (Adresserzeugung) und 7 (Transaktionen) dar. Nach der Erzeugung einer signierten Transaktion steht die Verteilung dieser im P2P Netzwerk an. Damit dies gelingt, ist das Aufsetzen eines Netzwerkknotens notwendig, der in der Lage ist die Nachricht an das Netzwerk zu propagieren. Der klassische Bitcoin Client heißt \glqq Bitcoin Core Client\grqq\ und kann dies bewältigen. Dieser wird in diesem Übungsblatt verwendet. Die Hochschule RheinMain betreibt einen Bitcoin Client, mit dem Sie über RPCs in Interaktion treten können. Es ist Ihnen frei gestellt einen eigenen Bitcoin Core Client aufzusetzen und zu verwenden. Beachten Sie das der Kompilierungsprozess ca. eine Stunde dauert und Sie etwa 20 Gigabyte Blockchain herunterladen müssen, bevor der Bitcoin Core Client funktionsfähig ist. Lösen Sie folgende Aufgaben:
+
+\begin{enumerate}[label=(\alph*)]
+\item (Optional) Laden Sie sich den Quellcode von Bitcoin Core Client herunter.\footnote{\url{https://github.com/bitcoin/bitcoin}}
+\item (Optional) Installieren Sie alle Notwendigen Abhängigkeiten. Bauen und installieren Sie Bitcoin Core anschließend (das dauert etwa 45 Minuten)
+\item Informieren Sie sich welche Parameter \footnote{\url{https://en.bitcoin.it/wiki/Running_Bitcoin}} benötigt werden um den Bitcoin Core Client mit folgenden Einstellungen zu starten:
+\begin{itemize}
+\item Verbindet sich beim Start mit dem Bitcoin Core Client der Hochschule (ip: 62.75.187.182) %TODO
+\item Das Wallet ist deaktiviert.
+\item Debugginginformationen zum RPC server werden ausgegeben.
+\item Der Bitcoin Client soll anstelle des Hauptnetz mit dem Testnetz interagieren.
+\item Der Bitcoin Client soll in der Lage sein, Informationen über jede Transaktion in der Blockchain zu erhalten. Normalerweise kann er nur Informationen über Transaktionen abrufen, die über ihn weitergeleitet wurden.
+\item Ein RPC-Server soll gestartet werden.
+\item Der Benutzername und das Password für den RPC-Server sollen deklariert werden.
+\end{itemize}
+\item (Optional) Starten Sie den Bitcoin Core Client mit den zuvor recherchierten Parametern.
+\item Informieren Sie sich über den Aufbau und die Funktionsweise von RPCs \footnote{\url{https://bitcoin.org/en/developer-reference\#remote-procedure-calls-rpcs}}
+\item Informieren Sie sich über folgende RPC Befehle:
+\begin{itemize}
+\item \texttt{getnetworkinfo}
+\item \texttt{getpeerinfo}
+\item \texttt{sendrawtransaction}
+%\item \texttt{decoderawtransaction}
+\item \texttt{getrawtransaction}
+\end{itemize}
+\end{enumerate}
+
+\section{Implementierung}
+In dieser Aufgabe werden Sie mittels RPC-Aufrufen Informationen vom P2P Netzwerk erhalten, ihre Transaktion in das Netzwerk propagieren und Informationen bezüglich der Inkludierung ihrer Transaktion in die Blockchain erhalten. Sollten Sie einen eigenen RPC-fähigen Bitcoin Client aufgesetzt haben, können Sie diesen verwenden. Ansonsten steht an der Hochschule RheinMain unter der Adresse \glqq 62.75.187.182\grqq\ und dem RPC-Port \glqq 18332\grqq\ ein RPC-fähiger Bitcoin Core Client zur Verfügung. %Beachten Sie, dass Verbindungen von außerhalb des Hochschulnetzwerkes eine VPN-Verbindung zum Hochschulnetz voraussetzen. 
+Lösen Sie folgende Aufgaben:
+\begin{enumerate}[label=(\alph*)]
+\item Informieren Sie sich über die Python-Bibliothek \glqq python-bitcoinrpc\grqq\ \footnote{\url{https://github.com/jgarzik/python-bitcoinrpc}} und installieren Sie diese.
+\item Erstellen Sie eine Python-Anwendung und fügen Sie den Hexwert der signierten Transaktion aus Aufgabenblatt 7 hinzu.
+\item Bauen Sie eine Verbindung zum Bitcoin Netzwerkknoten der Hochschule auf:
+\begin{itemize}
+\item Benutzer: hsrm\_btc\_node\_user
+\item Passwort: hsrm\_btc\_node\_password
+\end{itemize}
+\item Fragen Sie folgende Informationen vom Netzwerkknoten ab:
+\begin{itemize}
+\item Version, Subversion, Protokollversion, Anzahl der Verbindungen
+\item Informationen zum ersten Peer: IP-Adresse und Anzahl der empfangenen sowie gesendeten Bytes
+\end{itemize}
+\item Senden Sie Ihre signierte Transaktion an das Netzwerk. Die Transaktion kann nur mit Erfolg versandt werden, wenn die referenzierte Transaktion (die das zu ausgebende Guthaben enthält) bereits in einem Block inkludiert wurde. Geben Sie den Hash der Transaktion an (txid).
+\item Empfangen Sie Informationen zu ihrer versandten Transaktion. Geben Sie die Anzahl der \glqq Confirmations\grqq\ an. Beachten Sie, das der Schlüssel \glqq confirmations\grqq\ nur vorhanden ist, wenn die Transaktion bereits in einen Block inkludiert wurde. Wiederholen Sie den Prozess solange, bis die Anzahl der Confirmations größer als 0 ist. Üblicherweise wartet man bis die Anzahl der Confirmations 6 oder höher ist, bevor eine Transaktion als finalisiert angesehen wird. In diesem Fall geht man davon aus, dass eine Umstrukturierung der Blockchain bis zu dem Block in dem die Transaktion enthalten ist extrem unwahrscheinlich ist. Falls ihre Transaktion für längere Zeit nicht in einen Block inkludiert wird, überlegen Sie weshalb das so ist.
+\item Überprüfen Sie ob die Inhalte der Transaktion ihren Vorstellungen entsprechen. Sie können dafür einen Blockexplorer verwenden.
+\end{enumerate}
+
+\end{document}
+
+
+% Bitcoin Core: https://en.bitcoin.it/wiki/Bitcoin_Core
+% Bitcoin Core Github: https://github.com/bitcoin/bitcoin
+% Bitcoin Core Konfigurieren: https://en.bitcoin.it/wiki/Running_Bitcoin
+% JSON-RPC API von Bitcoin Core: https://en.bitcoin.it/wiki/Raw_Transactions#JSON-RPC_API
+% https://bitcoin.org/en/developer-reference#remote-procedure-calls-rpcs

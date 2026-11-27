@@ -1,0 +1,76 @@
+\newcommand{\blattno}{9}
+\newcommand{\bearbeitungszeit}{1 Woche}
+\newcommand{\abgabe}{Thema: Blockchains}
+
+\input{preamble.tex}
+\section{Grundlagen}
+Beantworten Sie folgende Fragen:
+\begin{enumerate}[label=(\alph*)]
+\item{Beschreiben Sie die Datenfelder eines Bitcoin Blockheaders.}
+\item{Eine Blockchain besteht aus "`verketteten"' Blöcken. Wie entsteht diese Verkettung und zu welchen Eigenschaften führt sie?}
+\item{In jedem Bitcoin Block ist ein Merkle Tree als Unter-Datenstruktur enthalten. Was steht in den Blättern des Merkle Trees? Wie wird der Roothash berechnet?}
+\item{Ändert sich der Hashwert eines Blocks, wenn sich eine enthaltene Transaktion ändert? Warum ist das so?}
+\end{enumerate}
+\section{Difficulty}
+Die weltweit eingesetzte Hash-Rechenkapazität (Hashpower) im Bitcoin Netzwerk kann steigen oder fallen, indem mehr oder weniger Knoten mitrechnen. Trotzdem wird im Bitcoin Netzwerk ca. alle 10 Minuten ein gültiger Block gefunden (berechnet). Um diese Blockzeit möglichst konstant zu halten, ist der Parameter Difficulty implementiert und wird vom Bitcoin Netzwerk alle 2 Wochen angepasst. Mehr dazu werden Sie in den nächsten Vorlesungen erfahren (Netzwerk und Mining). Hier schon mal ein paar Fragen zur Difficulty innerhalb eines Blocks.
+\begin{enumerate}[label=(\alph*)]
+\item{Wie hängen die Difficulty und der Hashwert eines gültigen (validen) Blocks zusammen?}
+\item{Wozu wird das Attribut Nonce im Block benötigt?}
+\item{Eine weit verbreitete Ansicht ist, dass die Difficulty die führenden Nullen im Block-Hashwert angeben. Stimmt das genau? Wenn nein, was gibt die Difficulty genau an?}
+\item{Die Abbildung auf der nächsten Seite ist ein Screenshot von der Webseite \\ \url{https://live.blockcypher.com} \\ mit der Detailanzeige von Block Nummer 539211 aus dem Bitcoin Netzwerk. In der Abbildung sind der Block-Hashwert und die Difficulty markiert. Rechnen sie unter Angabe ihrer Rechenschritte nach, dass der Block-Hashwert die Difficulty-Bedingung erfüllt.\\ \\
+\textbf{Hinweise: } Sie können den Block auch selbst in einem Blockexporer suchen und die Zahlen mit Copy-and-Paste herauskopieren. Und Python kann mit großen Zahlen umgehen. Die Aufgabe kann aber auch ohne Computer gelöst werden.}
+\end{enumerate}
+\begin{figure}[h]
+	\centerline{\includegraphics[scale=0.45]{pics/blockexplorer.pdf}}
+%	\caption{buildBlockchain()}
+	\label{fig:Block Nummer 539211}
+\end{figure}
+Block-Hashwert (539211) in HEX:\\
+000000000000000000034bc1c895cf7cfebb6d37b0b8b63eddb84b8e4ab07cea\\ \\
+Block-Difficulty (539211) in Dezimal: 388618029\\  \\
+\section{Blockheader Hash: Implementierung}
+Der folgende HEX-String stellt einen serialisierten Blockheader aus dem Bitcoin Mainnet dar. Der HEX-String ist im StudIP auch in einer Datei (\texttt{header\_ser.txt}) für sie hinterlegt.
+\begin{center}
+\texttt{0400000039fa821848781f027a2e6dfabbf6bda9}\\
+\texttt{20d9ae61b63400030000000000000000ecae536a}\\
+\texttt{304042e3154be0e3e9a8220e5568c3433a9ab49a}\\
+\texttt{c4cbb74f8df8e8b0cc2acf569fb9061806652c27}
+\end{center}
+\begin{enumerate}[label=(\alph*)]
+\item{Schreiben Sie eine Pythonanwendung zur Berechnung des Blockhashs. Tip: Der Hashwert muss nach der Berechnung noch "`byteweise umgedreht werden"' (Little to Big Endian). }
+\item{Welche Nummer (Blockheight) hat dieser Block (Bitcoin Mainnet)?}
+\end{enumerate}
+\section{Die eigene Blockchain: Implementierung}
+Schreiben Sie eine Pythonanwendung, um eine eigene, kleine Blockchain zu erstellen. Diese Aufgabe ist bewusst sehr offen und mit wenig Vorgaben formuliert. Sie haben hierdurch viel Entscheidungsfreiheit für ihre Implementierung.\\ \\
+Ihre Blockchain sollte die folgenden Features haben:
+\begin{itemize}
+\item Import von CSV-Daten als Transaktionsdaten. Ein kleiner Datenbestand ist in der Datei \texttt{buchhaltung.csv} im StudIP für sie hinterlegt. Sie können diesen auch gerne erweitern oder ändern.
+\item Jeder Block soll mehrere Transaktionen beinhalten können.
+\item Die Blöcke sollen Felder für \texttt{lastblockhash},\texttt{ difficulty} und \texttt{nonce} enthalten.
+\item Die Blockchain soll nur gültige Blöcke im Bezug auf die \texttt{difficulty} enthalten. D.h. Implementieren Sie das iterative Hashing eines Blocks mit hochzählen des \texttt{nonce}-Felds und einem \texttt{difficulty}-Check.
+\item Die Blockchain sollte (irgenwie) anzeigbar sein. z.Bsp. Durch Konsolenausgabe während des Proof-of-Work.
+\end{itemize}
+\begin{enumerate}[label=(\alph*)]
+\item Stellen Sie ihre Implementierung im Praktikum vor.
+\end{enumerate}
+\textbf{Tips:}
+\begin{itemize}
+\item Wahrscheinlich werden während der Bearbeitung dieser Aufgabe einige Frage entstehen. Zögern Sie nicht, diese an ihren Praktikumsleiter zu stellen (per Email).
+\item Machen Sie es sich bitte nicht zu schwer. Es geht nur um die Blockchain als unveränderliche Datenstruktur. D.h. Es soll/muss \textbf{kein} Guthaben, Tx Ins, Tx Outs implementiert werden. Die Referenz-Implementierung ist auch minimalistisch gehalten und hat nur 80 Zeilen Quellcode.
+\item In dieser sieht ein gültiger Block zum Beispiel so aus:\\
+\texttt{---------------------------------------------------\\
+Last Blockhash:\\
+000006586f734775423b779b65a180bf574a3e13de9df628be804ca777f30f8e\\
+This Blockhash:\\
+00000789f1e9cb495e49931246f2ec10895b598de32997c55502b17b99fffc00\\
+Difficulty target:\\
+00000a2471be01072a7afdd669da91c4fe5dc44735130fc00000000000000000\\
+Nonce         : 820440\\
+Transaktionen :\\
+Sven, Thorsten, 20\\
+Richard, Restaurant, 100\\
+}
+\item Zur Serialisierung von Objekten zu Bytearrays kann in Python die Standard-Lib \texttt{pickle} verwendet werden.
+\item Das Einlesen von csv Daten aus einer Datei geht einfach mit dem Python package \texttt{csv}: \texttt{csv.reader(dateiname)}.
+\end{itemize}  
+\end{document}

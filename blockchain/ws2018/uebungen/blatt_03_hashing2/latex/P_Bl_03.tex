@@ -1,0 +1,107 @@
+\newcommand{\blattno}{3}
+\newcommand{\bearbeitungszeit}{1 Woche}
+\newcommand{\abgabe}{Thema: Hash-Funktionen}
+\input{preamble.tex}
+%---------------------------------------------------------------------------------------------------------
+\section{Merkle–Damgård-Konstruktion}
+Viele Hash-Funktionen basieren auf der Merkle–Damgård-Konstruktion. In der folgenden Abbildung ist das Konstruktionsprinzip ohne die Bezeichnungen der einzelnen Bestandteile dargestellt.
+\begin{figure}[h]
+	\centerline{\includegraphics[scale=0.5]{pics/merkledamgard.pdf}}
+%	\caption{Merkle-Damgard-Konstruktion}
+	\label{fig:merkledamgard}
+\end{figure}
+\begin{enumerate}[label=(\alph*)]
+\item{Ergänzen Sie die fehlenden Bezeichungen in der Abbildung.}
+\item{Beschreiben Sie die, von ihnen eingetragenen Bezeichnungen.}
+\item{Nachrichten werden zuerst in Blöcke unterteilt. Dabei wird der letzte Block manchmal aufgefüllt (Padding). In welchen Fällen wird Padding angewendet und warum?}
+\item{Geben Sie den Definitions- und Wertebereich der Funktion $f$ generisch an.}
+\item{Welche Eigenschaft sollte die Funktion $f$ erfüllen?}
+\end{enumerate}
+\newpage
+%---------------------------------------------------------------------------------------------------------
+\section{Hashfunktionen in Kryptowährungen}
+Hashfunktionen werden an vielen Stellen in kryptographischen Währungen verwendet. Recherchieren Sie für Bitcoin, Ethereum und drei weitere Kryptowährungen ihrer Wahl, welche Hashfunktionen für welche Aufgaben Verwendung finden. Verfolgständigen Sie die Tabelle mit Ihren Recherche-Ergebnissen. Als Beispiel ist für Bitcoin SHA-256d mit der Verwendung für Proof-of-Work schon angegeben.\\ \\
+\centerline{
+\begin{tabular}{|c|p{4cm}|p{7cm}|}
+\hline
+Kryptowährung & Hashfunktionen & Verwendung \\
+\hline
+Bitcoin & & \\
+& SHA-256d & Proof-of-Work\\
+& & \\
+& & \\
+& & \\
+& & \\
+& & \\
+& & \\
+\hline
+Ethereum & & \\
+& & \\
+& & \\
+& & \\
+& & \\
+& & \\
+& & \\
+& & \\
+\hline
+& & \\
+& & \\
+& & \\
+& & \\
+& & \\
+& & \\
+& & \\
+& & \\
+\hline
+& & \\
+& & \\
+& & \\
+& & \\
+& & \\
+& & \\
+& & \\
+& & \\
+\hline
+& & \\
+& & \\
+& & \\
+& & \\
+& & \\
+& & \\
+& & \\
+& & \\
+\hline
+\end{tabular}
+}
+%---------------------------------------------------------------------------------------------------------
+%\section{Public-Key-Kryptographie: Kerckhoffs Prinzip}
+%\begin{enumerate}[label=(\alph*)]
+%\item{Was besagt Kerckhoffs Prinzip?}
+%\item{Aus welchem Jahr stammt dieses Prinzip?}
+%\end{enumerate}
+%---------------------------------------------------------------------------------------------------------
+%\section{Public-Key-Kryptographie: Begriffe}
+%Beschreiben Sie die folgenden Punkte möglichst kurz mit eigenen Worten:
+%\begin{itemize}
+%\item[$\bullet$]{Asymmetrische Kryptographie}
+%\item[$\bullet$]{Privater Schlüssel}
+%\item[$\bullet$]{Öffentlicher Schlüssel}
+%\item[$\bullet$]{Ver- und Entschlüsselung}
+%\item[$\bullet$]{Digitale Siganturen}
+%\end{itemize}
+%---------------------------------------------------------------------------------------------------------
+\section{Hashfunktionen:\\ Implementierung Gleichverteilung}
+Im idealen Fall sind die Ausgaben von Hashfunktionen gleichverteilt. 
+In dieser Aufgabe stellen Sie die Verteilung der Ausgabewerte mehrerer, kryptographisch sicherer Hashfunktionen als Histogramme graphisch dar.\\ \\
+In der folgenden Abbildung ist ein solches Histogramm als Beispiel dargestellt. Dieses Histogramm stellt keine Hashfunktion dar, sondern zeigt eine beliebige Zahlenmenge aus dem Wertebereich 0 bis 1200 aufgeteilt in 10 Intervall-Balken. Es ist zu erkennen, dass im ersten Intervall (0-120) genau 2 Zahlen aus der Menge liegen. Im nächsten Intervall ist nur eine Zahl enthalten, im dritten Intervall dann 5 Zahlen, usw.. Insgesamt gibt das Histogramm einen Überblick über die Verteilung der Zahlen über den gesamten Wertebereich. Und genau das soll in dieser Aufgabe für die Ausgabe von Hashfunktionen dargestellt werden.
+\begin{figure}[h]
+	\centerline{\includegraphics[scale=0.4]{pics/histogramm_2.pdf}}
+	\caption{Histogramm einer Funktion}
+%	\label{fig:Histogramm einer Funktion}
+\end{figure}\\
+Im StudIP finden Sie ein Python3 Grundgerüst (\texttt{HashDistPlot.py}) als Download. Darin sind Funktionen für die Berechnung von SHA-256 und RIPEMD-160 Hashwerten enthalten. Auch die Funktion zum Plotten eines Histogramms ist schon fertig.\\ \\
+Implementieren Sie bitte die Funktion \texttt{def buildIntArray(n, algorithm)} zur Erstellung eines Integer-Arrays und testen ihre Implementierung mit verschiedenen Parametern für die Größe des Arrays (n), den zwei Algorithmen (SHA-256 und RIPEMD-160) und der Anzahl der Balken (bins). Speicher Sie ihre Histogramme als Bilder zur Diskussion im Praktikum.\\ \\
+Die Implementierung verwendet die Python Packages \texttt{hashlib} und \texttt{matplotlib}. Verwenden Sie am Besten eine virtuelle Python-Umgebung für diese Aufgabe (\texttt{virtualenv}).
+
+%---------------------------------------------------------------------------------------------------------
+\end{document}

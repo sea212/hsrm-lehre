@@ -1,0 +1,39 @@
+\newcommand{\blattno}{6}
+\newcommand{\bearbeitungszeit}{1 Woche}
+\newcommand{\abgabe}{Thema: Datenstrukturen, Kodierungen}
+
+\input{preamble.tex}
+\section{Merkle-Trees - Lösung}
+Sei ein Merkle Tree mit den folgenden zwei Funktionen definiert:
+\begin{itemize}
+\item{Die Hashfunktion: $h(x) = ((x + 673) \cdot 11) \mod 379$}
+\item{Die Verknüpfung: $x_{ab} = x_{a} \cdot 1000 + x_{b}$}
+\end{itemize}
+In den Blättern des Merkle Tree soll die folgende Liste von Daten (Dezimalzahlen) enthalten sein:
+\[Daten = [501, \ 693,\ 215,\ 371,\ 159,\ 402,\ 913,\ 489]\]
+\begin{figure}[h]
+	\centerline{\includegraphics[scale=0.5]{pics/merkletree.pdf}}
+  \vspace{-0.3cm}
+\end{figure}
+\newpage
+\begin{figure}[h]
+	\centerline{\includegraphics[scale=0.5]{pics/merkletree_verification.pdf}}
+  \vspace{-0.3cm}
+\end{figure}
+\section{BASE58 und BASE58Check - Lösung}
+\begin{enumerate}[label=(\alph*)]
+\item{Kodieren Sie die Bytefolge \texttt{07 E4 41 0B} (HEX) in eine BASE58 Zeichenfolge.}
+\begin{figure}[h]
+	\centerline{\includegraphics[scale=0.4]{pics/base58.pdf}}
+  \vspace{-0.3cm}
+\end{figure}
+\item{Welche der folgenden Zeichenfolgen sind gültige BASE58Check Folgen? Warum sind die anderen nicht gültig?\\ \\
+\texttt{1N3wp!rdN53g+QHdPPVNeR/7GKo57-bsC0} $\leftarrow$ Falsche Zeichen enthalten\\   % Nicht erlaubte Zeichen
+\texttt{1N3wprdN53grAQHPVNe1Rk7GKo57bsCQ} $\leftarrow$ Checksumme falsch (+ zu kurz)\\     % Zu kurz und Checksumme falsch
+\texttt{1N3wphrdN53grQHdPPVNeRk7GKo57YbsCQ} $\leftarrow$ Gültig!\\   % Gültig !
+\texttt{1N3wphrdN53grAQHdPPVNe1Rk7GKo57YbsCQ} $\leftarrow$ Checksumme falsch (+ zu lang)\\ % Zu lang und Checksumme falsch
+}
+\end{enumerate}
+\section{Blockchain Datenstruktur - Lösung}
+Diskussion im Praktikum
+\end{document}

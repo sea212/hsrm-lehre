@@ -1,0 +1,97 @@
+\newcommand{\blattno}{4}
+\newcommand{\bearbeitungszeit}{1 Woche}
+\newcommand{\abgabe}{Thema: Public-Key-Kryptographie und elliptische Kurven Kryptographie}
+
+\input{preamble.tex}
+
+\textcolor{orange}{ORANGE: TODISCUSS - Für Bachelor 10cp}\\
+\textcolor{red}{RED: Für Master}
+%---------------------------------------------------------------------------------------------------------
+\section{Public-Key-Kryptographie: Kerckhoffs Prinzip}
+\begin{enumerate}[label=(\alph*)]
+\item{Was besagt Kerckhoffs Prinzip?}
+\item{Aus welchem Jahr stammt dieses Prinzip?}
+\end{enumerate}
+%---------------------------------------------------------------------------------------------------------
+\section{Public-Key-Kryptographie: Begriffe}
+Beschreiben Sie die folgenden Punkte möglichst kurz mit eigenen Worten:
+\begin{itemize}
+\item[$\bullet$]{Asymmetrische Kryptographie}
+\item[$\bullet$]{Privater Schlüssel}
+\item[$\bullet$]{Öffentlicher Schlüssel}
+\item[$\bullet$]{Ver- und Entschlüsselung}
+\item[$\bullet$]{Digitale Siganturen}
+\end{itemize}
+%---------------------------------------------------------------------------------------------------------
+\section{Elliptische Kurven - Grundlagen}
+Die Elliptische Kurven Kryptographie (Elliptic Curve Cryptography - ECC) dient der Ableitung eines öffentlichen Schlüssels mit der Eigenschaft, dass die Rückberechnung ein sehr schweres Problem darstellt. Dies ermöglicht die erste Eigenschaft: Erhaltung der Authentizität. Weiterhin ist es möglich mit Hilfe von ECC Daten zu ver- und entschlüsseln. Diese Eigenschaft ist für Kryptowährungen weniger relevant. Die letzte Eigenschaft, digitale Signaturen für eine Nachricht erzeugen und verifizieren zu können, ist ebenso wie die Bewahrung von Authentizität von maßgeblicher Bedeutung. Um einige wichtige Grundlagen dieser Thematik zu festigen, beantworten Sie bitte folgende Fragen:
+\begin{enumerate}[label=(\alph*)]
+\item Was sind elliptische Kurven? Beschreiben Sie die Idee und geben Sie die Definition der Kurve \glqq secp256k1\grqq\ mit allen Parametern an.
+\item Welche Operationen auf elliptischen Kurven gibt es? Benennen und skizzieren Sie diese in Abbildung \ref{fig:ecc_ops}.
+\begin{figure}[!h]
+    \centerline{\includegraphics[scale=0.66]{pics/ecc_curves.pdf}}
+    \caption{Operationen innerhalb einer elliptischen Kurve}
+    \label{fig:ecc_ops}
+\end{figure}
+\item Welche Unterschiede bestehen zu RSA im Hinblick auf Berechnungsdauer und Schlüssellängen?
+\item \textcolor{orange}{Können unterschiedliche private Schlüssel zu den gleichen öffentlichen Schlüssel führen?}
+\item Beschreiben Sie wie ECDSA grundlegend funktioniert.\\
+	  \textit{Anmerkung: Es reicht wenn Sie die Idee beschreiben, Sie müssen
+  keine formale Definition angeben.}
+\end{enumerate}
+%---------------------------------------------------------------------------------------------------------
+\section{Elliptische Kurven - Berechnung}
+Gegeben sei die elliptische Kurve über $\mathbb{Z}_{17}$  (Gleichung \ref{ecc1}):
+\begin{equation}\label{ecc1}
+E: y^2 = x^3 + 2x + 2
+\end{equation}
+\begin{enumerate}[label=(\alph*)]
+\item Zeigen Sie, dass die Bedingung $4a^3 + 27b^2 \neq 0$ erfüllt ist.
+\item Berechnen Sie $(13, 7) + (6, 3)$.
+\item Verdoppeln Sie den Punkt $P = (5, 1)$. Verifizieren Sie, dass der berechnete Punkt $2P$ tatsächlich auf E liegt.
+\end{enumerate}
+
+\textcolor{red}{
+\section{Elliptische Kurven - effiziente Berechnung}
+Gegeben seien über  $\mathbb{Z}_{29}$ die elliptische Kurve
+(Gleichung \ref{ecc2}):
+\begin{equation}\label{ecc2}
+E: y^2 = x^3 + 4x + 20
+\end{equation}
+sowie der Punkt $P = (8, 10)$. Formulieren Sie (analog zum Square-and-Multiply-Algorithmus) für die Punktmultiplikation $d \cdot P$ einen Double-and-Add-Algorithmus und berechnen Sie damit $d \dot P$ für
+\begin{enumerate}[label=(\alph*)]
+\item d = 9
+\item d = 20
+\end{enumerate}}
+%---------------------------------------------------------------------------------------------------------
+\section{Elliptische Kurven - Implementierung der Schlüsselerzeugung}
+Kryptowährungen verwenden für klassische Konten ein Schlüsselpärchen. Der Besitzer des privaten Schlüssels ist dazu berechtigt Guthaben auszugeben, das an den Hash des zugehörigen öffentlichen Schlüssel versandt wurde. Erstellen Sie eine Pythonanwendung, die:
+\begin{enumerate}
+\item Aus einem sicheren Zufallszahlengenerator 32 Byte entnimmt, dies ist der private Schlüssel.
+\item Aus den privaten Schlüssel einen öffentlichen Schlüssel auf der Kurve \glqq secp256k1\grqq\ ableitet.
+\item Den öffentlichen Schlüssel in die komprimierte Darstellungsform umwandelt.
+\begin{itemize}
+\item sollte das nicht gelingen, verwenden Sie die unkomprimierte Darstellungsform
+\end{itemize}
+\end{enumerate}
+
+Sie können testen ob ihre Implementierung einen korrekten öffentlichen Schlüssel (Punkt auf der Kurve) erzeugt, indem Sie für den privaten Schlüssel \glqq 1\grqq\ verwenden. Sie sollten dabei folgendes Ergebnis erhalten (den Generatorpunkt \footnote{\url{http://www.secg.org/sec2-v2.pdf}}):
+\begin{equation}
+\begin{split}
+x &= \texttt{79BE667E F9DCBBAC 55A06295 CE870B07 029BFCDB 2DCE28D9 59F2815B 16F81798} \\
+y &= \texttt{483ADA77 26A3C465 5DA4FBFC 0E1108A8 FD17B448 A6855419 9C47D08F FB10D4B8}
+\end{split}
+\end{equation}\mbox{}\\
+\textit{Hinweis:
+\begin{itemize}
+\item Mit dem Paket \glqq os\grqq\ können kryptographisch sichere Zufallszahlengeneratoren des Betriebssystems ausgelesen werden
+\item Mit dem Paket \glqq fastecdsa \footnote{\url{https://pypi.org/project/fastecdsa/}}\grqq\ kann einfach öffentlicher Schlüssel abgeleitet werden
+\end{itemize}}
+%---------------------------------------------------------------------------------------------------------
+\textcolor{orange}{
+\section{Elliptische Kurven - Implementierung der Signierung und Verifikation}
+Digitale Signaturen sind ein essentieller Mechanismus um Werte in Kryptowährungen zu beanspruchen. In dieser Aufgabe sollen Sie einen Text mit einem privaten Schlüssel signieren und anschließend die Gültigkeit der Signatur mit dem passenden öffentlichen Schlüssel verifizieren. Erweitern Sie dafür Ihre Implementierung aus Aufgabe 4.4. Bevor Sie den öffentlichen Schlüssel komprimieren, signieren Sie den Text \glqq Cryptography\grqq\ mittels ecdsa. Nutzen Sie anschließend die Punktdarstellung des (zum privaten Schlüssel gehörenden) öffentlichen Schlüssels um die Signatur zu dem Text zu überprüfen.\\
+\textit{Anmerkung: Kryptowährungen die komprimierte Schlüssel unterstützen verwenden diese zumeist in der komprimierten Darstellung für die Verifikation von Signaturen. Diese Aufgabe sieht das nicht vor, da die hier vorgeschlagenen Python-Bibliotheken die Verifikation von Signaturen mittels komprimierter Schlüssel nicht unterstützt.}}
+
+
+\end{document}

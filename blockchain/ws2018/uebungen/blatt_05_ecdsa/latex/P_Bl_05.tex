@@ -1,0 +1,42 @@
+\newcommand{\blattno}{5}
+\newcommand{\bearbeitungszeit}{1 Woche}
+\newcommand{\abgabe}{Thema: Elliptic Curve Digital Signatures (ECDSA)}
+
+\input{preamble.tex}
+%---------------------------------------------------------------------------------------------------------
+\section{Signaturen - Implementierung}
+Erweitern Sie ihre Schlüsselerzeugung aus Aufgabe 4.5 um die Möglichkeit, Nachrichten zu signieren. Verwenden Sie dafür ECDSA mit der Kurve "`secp256k1"'. Es kann wieder die Bibliothek "`fastecdsa"' verwendet werden.
+\begin{enumerate}[label=(\alph*)]
+\item{Signieren Sie mit ihrer Anwendung die Nachricht:\\ \\
+\textbf{Happy10thBirthdayBitcoin}}
+\item{Verfizieren Sie ihre Signatur.}
+\end{enumerate}
+\section{Signatur Verifizierung}
+Sei die folgende Signatur (ECDSA, secp256k1) gegeben:\\ \\
+\texttt{
+message   = Cryptography\\
+sig\_r     = DCDB1D79D733CBF8A995C6A397FB9CB63FD46FE2E1A5F751C510E219C1300B09\\
+sig\_s     = 83089E25E4FF47E1C47E76F6095F6C26DEABBCFFFBD3675DD2045FC50FDFC8D2
+}\\ \\
+Ihnen liegt folgender öffentlicher Schlüssel vor:\\ \\
+\texttt{
+pub\_key\_x = CC8184615FF303D5D632D1393B3F95577FC58551583233B852497B56FFD7F914\\
+pub\_key\_y = 1663A486591795A18F6C84335798434F1F55B47026BD28C64C44762C3BF5A259
+}\\ \\
+Die Daten sind im StudIP in der Datei \texttt{signature.txt} zum download hinterlegt.
+\begin{enumerate}[label=(\alph*)]
+\item{Verifizieren Sie die Signatur mit dem öffentlichen Schlüssel.}
+\end{enumerate}
+Hinweise:\\
+1. "`fastecdsa"' arbeitet mit long-ints. Die HEX-Strings müssen also konvertiert werden.\\
+2. Der öffentliche Schlüssel ist ein Punkt auf der Kurve. In "`fastecdsa"' gibt es die Klasse\\
+\texttt{Point} mit dem Konstruktor \texttt{Point(x, y, curve)\footnote{\url{https://github.com/AntonKueltz/fastecdsa/blob/master/fastecdsa/point.py}}}
+\section{Signaturen - Recherche}
+Das in der Vorlesung vorgestellte ECDSA-Signaturverfahren ist nichtdeterministisch.\\
+Mit ECDSA können aber auch deterministische Siganturen erstellt werden.
+\begin{enumerate}[label=(\alph*)]
+\item{Recherchieren und beschreiben Sie den Unterschied in der Erstellung von deterministischen und nichtdeterministischen ECDSA-Signaturen.}
+\end{enumerate}
+
+
+\end{document}

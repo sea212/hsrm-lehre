@@ -1,0 +1,93 @@
+\newcommand{\blattno}{6}
+\newcommand{\bearbeitungszeit}{1 Woche}
+\newcommand{\abgabe}{Thema: Datenstrukturen, Kodierungen}
+
+\input{preamble.tex}
+
+\section{Blockchains}
+Die Firma "`Ketten-Walter"' möchte Ihre vorhandene Buchhaltung in einer Blockchain speichern. Deren Buchhaltung wird bisher in einer Tabellenkalkulation geführt. Die, bei "`Ketten-Walter"' angestellte Informatikerin Ethe R. Token bekommt vom Chef die Aufgabe, eine passende Blockchain zu entwickeln. Frau E. Token beginnt die Arbeit an dieser Aufgabe, stellt sie aber leider nicht fertig. Statt dessen kündigt sie kurze Zeit später und wechselt Ihren Wohnsitz in die Karibik, wegen der ernormen Gewinne die sie mit ihrem privaten Investement in Kryptowährungen erzielt hat. "`Ketten-Walter"' erteilt Ihnen den Auftrag, die halbfertige Blockchain weiter zu entwickeln.\\ \\
+Sie erhalten hierzu die, von Frau E. Token angefangenen, Dateien und ihre Dokumentation dazu. Die Dateien sind als tar.gz-Archiv im StudIp für Sie zum download hinterlegt. Die Quellcode-Dateien sind in Python3 verfasst. Im Archiv enthalten sind:\\ \\
+- transaction.py\\
+- block.py\\
+- blockchain.py\\
+- blockchainclient.py\\
+- buchhaltung.csv\\ \\
+Glücklicherweise existiert auch schon eine Beschreibung der Blockchain-Funktionsweise:\\ \\
+\textbf{buchhaltung.csv: }
+In der CSV-Datei buchhaltung.csv sind die Informationen als Strings durch Kommas separiert gespeichert. Jede Zeile der Datei steht für eine Überweisung (Transaktion) und enthält die vier String-Felder "`Betrag"', "`Sender"', "`Empfänger"' und "`Kommentar"'. Ein Beispiel einer solchen Zeile ist:\\ \\
+"'100"', "'Thorsten"', "'Tankstelle"', "'Tanken, PKW 1"'
+\newpage
+\textbf{transaction.py: }
+
+\begin{wrapfigure}{r}{4.4cm}
+    \vspace{-0.8cm}
+	\centerline{\includegraphics[scale=0.42]{pics/transaction.pdf}}
+%	\caption{Klasse Transaction}
+	\label{fig:transaction}
+\end{wrapfigure}
+Die Klasse \texttt{Transaction} bildet eine einzelne Überweisung (Transaktion) ab. Sie enthält die vier String-Felder aus der CSV-Datei als Attribute. Diese Attribute werden mit getter- und setter-Methoden gelesen und geschrieben. Der Konstruktor erhält keine Parameter. Mit der Methode \texttt{printOut()} wird eine Transaktion in der Konsole ausgegeben werden.\\ \\ \\ \\
+\textbf{block.py: }
+
+Die Klasse \texttt{Block} bildet einen Block der Blockchain ab und enthält die Attribute:\\
+\begin{wrapfigure}{r}{6.5cm}
+    \vspace{-0.8cm}
+	\centerline{\includegraphics[scale=0.5]{pics/block.pdf}}
+%	\caption{Klasse Transaction}
+	\label{fig:block}
+\end{wrapfigure}
+- blockNumber (Integer)\\
+- lastBlockHash (String)\\
+- transactionList (Liste mit 5 Transaktionen)\\ \\
+Der Konstruktor erhält keine Parameter. Die Attribute \texttt{blockNumber} und \texttt{lastBlockHash} werden mit getter- und setter-Methoden gelesen und geschrieben. Die Transaktionen werden mit der Methode \texttt{appendTx(transaction)} einzeln und nacheinander an die \texttt{transactionList} angehängt. Ein Block muss genau 5 Transaktionen enthalten. Nachdem ein Block vollständig befüllt wurde(\texttt{blockNumber}, \texttt{lastBlockHash} und 5 * \texttt{transaction}), kann mit der Methode \texttt{getBlockHash()} der Hashwert dieses Blocks berechnet und zurückgegeben werden. Mit der Methode \texttt{printOut} wird ein Block in der Konsole ausgegeben.\\ \\
+\textbf{blockchain.py:}
+
+\begin{wrapfigure}{r}{5cm}
+    \vspace{-0.5cm}
+	\centerline{\includegraphics[scale=0.45]{pics/blockchain.pdf}}
+%	\caption{Klasse Transaction}
+	\label{fig:blockchain}
+\end{wrapfigure}
+Die Klasse \texttt{Blockchain} bildet die Datenstruktur der Blockchain ab und hat nur die zwei Attribute \texttt{name} und \texttt{blockList}. Mit dem Konstruktor wird der Name für die Blockchain als Parameter übergeben und in das Attribut \texttt{name} eingetragen. Außerdem erstellt der Konstruktor den sogennanten "`Genesis Block"' (Block Nummer 0) und hängt diesen initial an die \texttt{blockList} an. Mit den zwei getter-Methoden \texttt{getNextBlockNumber()} und \texttt{getActualBlockHash} werden die Nummer des nächsten, anzuhängenden Blocks und der Hashwert des aktuell letzten Blocks zurückgegeben. Ein vollständig und korrekt befüllter Block wird mit der Methode \texttt{appendBlock(block)} an die \texttt{blockList} angehängt.\\
+\newpage
+\textbf{blockchainclient.py: }
+
+\begin{wrapfigure}{r}{6.2cm}
+    \vspace{-0.5cm}
+	\centerline{\includegraphics[scale=0.46]{pics/blockchainclient.pdf}}
+%	\caption{Klasse Transaction}
+	\label{fig:blockchainclient}
+\end{wrapfigure}
+Die Klasse \texttt{Blockchainclient} stellt die Benutzeranwendung der Blockchain dar. Sie enthält die zwei Attribute \texttt{mempool} und \texttt{blockchain}. Zwei print-Methoden (\texttt{printMempool()} und \texttt{printBlockchain()}) geben diese Attribute in der Konsole aus. Der Mempool ist ein Zwischenspeicher für Transaktionen. Um Transaktionen in die Blockchain einzutragen, müssen diese zuerst in den Mempool und von dort dann in die Blocks geschrieben werden. Die Methode \texttt{csvToMempool(filename)} liest die CSV-Datei \texttt{filename} und schreibt die enthaltenen Daten als Transaktionen in den Mempool. Die Methode \texttt{buildBlockchain()} soll die Transaktionen aus dem Mempool in Blöcke schreiben und danach diese befüllten Blöcke in die \texttt{blockchain} anhängen.\\ \\
+Die Datei blockchainclient.py enthält auch eine Main-Methode. In dieser wird ein \texttt{Blockchainclient}-Objekt erzeugt und nacheinander die folgenden Funktionen darauf ausgeführt:\\
+1 - csvToMempool('buchhaltung.csv'): Liest die CSV-Datei in den Mempool.\\
+2 - printMempool(): Gibt den befüllten Mempool in der Konsole aus.\\
+3 - buildBlockchain(): Baut die Blockchain aus dem Mempool und leert den Mempool dabei.\\
+4 - printBlockchain(): Gibt die fertige Blockchain in der Konsole aus.\\
+5 - printMempool(): Gibt den, jetzt wieder leeren Mempool in der Konsole aus.\\ \\
+Sie können diese Main-Methode durch den Aufruf\\ \textbf{\texttt{python3 blockchainclient.py}}\\ aus der Konsole heraus starten. Probieren Sie es ruhig schon mal aus. Sie können dabei nachvollziehen, wie der Mempool mit den Daten aus der CSV-Datei befüllt, aber leider nicht in die Blockchain geschrieben wird. Nur der Genesis-Block erscheint in der Blockchain und der Mempool bleibt gefüllt.\\ \\
+\textbf{Und hier beginnt Ihr Auftrag:}\\
+Frau E.Token hat genau eine Methode nicht fertiggestellt. Leider ist diese Methode die wichtigste in der gesamten Implementierung.\\ 
+\rule{\textwidth}{0.4pt}
+\textbf{Implementieren Sie die Methode \texttt{buildBlockchain()}\\ in der Klasse \texttt{blockchainclient}.}\\
+\rule{\textwidth}{0.4pt}
+Machen Sie sich hierzu erst mit der vorhanden Implementierung aller Bestandteile vertraut. In zukünftigen Übungsaufgaben wird diese Blockchain-Implementierung weiter verwendet. In der folgenden graphischen Übersicht ist dargestellt, wie die Blockchain aus dem Mempool gebaut wird. Jede Transaktion muss, nachdem sie in einem Block eingetragen wurde, aus dem Mempool gelöscht werden. Somit ist der Mempool nach Fertigstellung der Blockchain wieder leer.\newpage
+\begin{figure}[h]
+	\centerline{\includegraphics[scale=0.8]{pics/buildblockchain.pdf}}
+%	\caption{buildBlockchain()}
+	\label{fig:buildblockchain}
+\end{figure}
+\section{Fragen zur Blockchain}
+\begin{enumerate}[label=(\alph*)]
+\item{Was ist der Hashwert und die Blocknummer des letzten Blocks, nachdem die Blockchain vollständig gebaut ist?}
+\item{Ist diese Blockchain unveränderlich?}
+\end{enumerate}
+Ein Kollege macht den Vorschlag, dass die Firma "`Ketten-Walter"' alle 2 Wochen den Hashwert des aktuellen Blocks in einer Zeitungsanzeige veröffentlichen sollte.
+\begin{enumerate}[resume*]
+\item{Was ändert diese Veröffentlichung der Zwischen-Hashwerte an der Unveränderlichkeit der Blockchain?}
+\end{enumerate}
+%\section{Merkle-Tries}
+%\subsection{Implementierung}
+%\subsection{Theorie}
+%\section{Base58Check}
+
+\end{document}

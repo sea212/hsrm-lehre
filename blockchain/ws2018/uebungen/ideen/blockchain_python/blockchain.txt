@@ -1,0 +1,23 @@
+Thema: 
+Entdecke die Datenstruktur einer Blockchain
+
+Idee:
+Eine Firma X möchte ihr Buchhaltungsbuch in eine Blockchain-Datenstruktur überführen.
+Die BC soll lokal erstellt und weitergeführt werden. Es ist kein verteiltes System vorgesehen.
+
+Vorgaben:
+- Datei mit Transaktionsdaten (vllt. ~100 Einträge)
+- Grundgerüst in Python3:
+-- Transaction.py
+-- Block.py
+-- Blockchain.py
+-- Client.py
+
+Aufgaben:
+- Implementierung einzelner Funktionen in den Klassengerüsten
+- Finden des letzten Block-Hashwerts
+
+- Über die Unveränderlichkeit nachdenken
+- Bsp: Hilft wöchentliche Veröffentlichung der Blockhashes in der Zeitung?
+
+

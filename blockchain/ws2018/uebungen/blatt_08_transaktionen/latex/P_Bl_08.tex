@@ -1,0 +1,57 @@
+\newcommand{\blattno}{8}
+\newcommand{\bearbeitungszeit}{1 Woche}
+\newcommand{\abgabe}{Thema: Transaktionen}
+
+\input{preamble.tex}
+
+%\textcolor{orange}{ORANGE: Für Bachelor 10cp}\\
+%\textcolor{red}{RED: Für Master}
+
+
+\section{Grundlagen}
+Beantworten Sie folgende Fragen:
+
+\begin{enumerate}[label=(\alph*)]
+\item Was ist eine Transaktion?
+\item Wie ist eine Transaktion in Bitcoin strukturiert?
+\item Was bezweckt die erfolgreiche Ausführung einer Transaktion?
+\item Wo wird das Guthaben in Bitcoin aufbewahrt? Wie wird der Besitzer bestimmt?
+\item Was ist Script? Können damit alle berechenbare Probleme gelöst werden?
+\item Geben Sie den Aufbau eines P2PKH Script an und erklären Sie dessen Funktionsweise.
+\item Wie ergeben sich die Gebühren für die Ausführung einer Transaktion in Bitcoin?
+\end{enumerate}
+
+\section{Implementierung}
+Diese Aufgabe stellt eine Fortführung der Adresserzeugung in Aufgabenblatt 6 dar. Nach der Erzeugung der Adresse ist es nun an der Zeit eine Transaktion zu erzeugen. Ziel dieser Aufgabe ist eine signierte Transaktion zu erstellen, in der die Anweisung zum Übertrag von Guthaben sowie die Anweisung zum Speichern einer Zeichenkette steht. Überprüfen Sie im Blockexplorer \footnote{\url{https://live.blockcypher.com/btc-testnet/}} \footnote{\url{https://testnet.blockexplorer.com}} die Adresse, welche Sie sich in der letzten Aufgabe notiert haben. Sollten Sie keinen Erfolg bei der Erzeugung einer Adresse gehabt haben, lassen Sie sich eine Adresse (für das Testnetz) online generieren \footnote{\url{https://bitcore.io/playground/\#/address}}. Speichern Sie den privaten Schlüssel und die Adresse und wiederholen Sie Aufgabe 6.4f und 6.4g. Der Blockexplorer sollte Ihnen eine eingehende Transaktion anzeigen. Speichern Sie sich den Hash der Transaktion. Auf der Seite ist zu sehen, dass zwei ausgehende Zahlungen (neue UTXOs) getätigt wurden. Betrachten Sie die Zahlung die zu Ihrer Adresse zugewiesen wurde. Schreiben Sie sich auf an welchem Index (beginnend bei 0) der Unspent Transaction Output (UTXO) steht, der den Übertrag an ihre Adresse enthält. Erfüllen Sie folgende Aufgaben der Reihe nach:
+\begin{enumerate}[label=(\alph*)]
+\item Erzeugen Sie drei locking Scripts:
+\begin{itemize}
+\item Eines enthält ein P2PKH locking Script, dass an folgende Rohadresse gebunden ist: 2eaf425100889dc7a66196437319e8bb455c8d2f
+\item Eines enthält die \texttt{OP\_RETURN} Anweisung gefolgt vom Hexadezimalwert folgender UTF-8 kodierter Zeichenkette: \glqq Blockchain-Technologien HSRM WS 18/19\grqq .
+\item Das Dritte dient dazu nicht das restliche Guthaben als Gebühren zu verbrauchen.
+\end{itemize}
+\textit{Anmerkung: Sie können die Opcodes (OP\_BEFEHL) in der Bitcoin-Wiki einsehen \footnote{\url{https://en.bitcoin.it/wiki/Script}}}
+\item Schauen Sie sich die Python-Bibliothek \glqq pybitcoin\grqq\ \footnote{\url{https://github.com/blockstack/pybitcoin}} an. Beachten Sie das diese Bibliothek nicht weiterentwickelt wird und in keiner Produktionsumgebung verwendet werden sollte. Weiterhin funktioniert diese Bibliothek nur mit Python 2. Wenn Sie virtualenv verwenden, erstellen Sie die virtuelle Umgebung mit dem Befehl \glqq python2 -m virtualenv <ordner>\grqq . Installieren Sie die Bibliothek mit dem Befehl \glqq pip install pybitcoin\grqq . Insbesondere folgende Funktionen sind für diese Aufgabe interessant:
+\begin{itemize}
+\item \texttt{script\_to\_hex(script)} - Wandelt das Script innerhalb der Zeichenkette der Variable \glqq script\grqq\ in Binärdaten um und gibt diese als Hexadezimalzahl aus.
+\item \texttt{serialize\_transaction(inputs, outputs, lock\_time=0, version=1)} - Gibt eine nicht signierte serialisierte Transaktion im Hex-Format zurück.
+\item \texttt{sign\_all\_unsigned\_inputs(hex\_privkey, unsigned\_tx\_hex)} - Signiert eine Transaktion und gibt die serialisierte und signierte Transaktion im Hex-Format zurück.
+\end{itemize}
+\item Erstellen Sie ein Pythonanwendung und binden Sie die oben genannten Funktionen der Bibliothek \glqq pybitcoin\grqq\ ein. Definieren Sie eine Variable die Ihren privaten Schlüssel (als Zeichenkette ohne \glqq 0x\grqq\ Präfix) enthält. Definieren Sie eine Variable die den Hash der Transaktion (als Zeichenkette ohne \glqq 0x\grqq\ Präfix) enthält, indem das auszugebende Guthaben übertragen wurde. Definieren Sie weiterhin zwei Listen: \texttt{inputs} und \texttt{outputs}.
+\texttt{inputs} wird alle UTXOs die Sie ausgeben wollen enthalten und \texttt{outputs} wird alle UTXOs die Sie erzeugen (z.B. die Zahlung an sich selbst oder einen Kommilitonen) enthalten.
+\item Fügen Sie den inputs ein ausgefülltes python dict mit folgenden Schlüssel = Wert Beziehungen ein:
+\begin{itemize}
+\item  ''transaction\_hash'' = Hash der Transaktion ohne den \glqq 0x\grqq\ Präfix als Zeichenkette
+\item ''output\_index'' = Index des UTXO den Sie ausgeben wollen als Zahl
+\item ''sequence'' = 0xFFFFFFFF als Zahl (bedeutet \glqq nicht beachten\grqq )
+\end{itemize}
+\item Füllen Sie \texttt{outputs} entsprechend Aufgabe a) aus. Fügen Sie hierfür den \texttt{outputs} drei ausgefüllte python dicts mit folgenden Schlüssel = Wert Beziehungen ein:
+\begin{itemize}
+\item ''value'' = Anzahl an zu übertragenden Satoshis.
+\item ''script\_hex'' = Hex-Wert des von Ihnen erstellten locking Scripts.
+\end{itemize}
+\item Sie haben nun alles definiert was für die Transaktion benötigt wird. \\Rufen Sie \texttt{serialize\_transaction(...)} auf um die Transaktion zu serialisieren.
+\item Rufen Sie zuletzt \texttt{sign\_all\_unsigned\_inputs(...)} auf. Wenn Sie Ihre Adresse aus einem komprimierten Schlüssel erzeugt haben, müssen Sie dem privaten Schlüssel zusätzlich einen Suffix hinzufügen, damit die Python-Bibliotheken den korrekten öffentlichen Schlüssel in das unlocking Script eintragen. Der Suffix lautet in diesem Fall \glqq 01\grqq\ (Hex). Die Funktion gibt Ihnen einen Hexwert zurück, der alle notwendigen Informationen für die erfolgreiche Ausführung ihrer Transaktion enthält. Speichern Sie sich den Hexwert, Sie werden diesen für die nächste Aufgabe benötigen.
+\end{enumerate}
+
+\end{document}

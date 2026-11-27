@@ -1,0 +1,76 @@
+\newcommand{\blattno}{2}
+\newcommand{\bearbeitungszeit}{1 Woche}
+\newcommand{\abgabe}{Thema: Zufall, Entropie, RNGs und Hash-Funktionen}
+
+\input{preamble.tex}
+%---------------------------------------------------------------------------------------------------------
+\section{Zufallszahlen: Eigenschaften}
+\begin{enumerate}[label=(\alph*)]
+\item{Was sind die Eigenschaften, die von kryptographisch sicheren Zufallszahlen erfüllt werden müssen?}
+\end{enumerate}
+%---------------------------------------------------------------------------------------------------------
+\section{Entropie: 20-seitiger Würfel, RNG}
+In der Vorlesung wurden zwei Random Nunmber Generatoren (RNGs) mit einem 6-seitigen Würfel als Entropiequelle vorgestellt. In dieser Aufgabe wird ein fairer, 20-seitiger Würfel als Entropiequelle verwendet. Erstellen Sie einen einfachen Algorithmus für einen RNG (Random Number Generator), der drei Würfe des 20-seitigen Würfels als Entropiequelle benutzt.
+\begin{enumerate}[label=(\alph*)]
+\item{Wieviel Entropie hat ein Wurf eines fairen, 20-seitigen Würfels?}
+\item{Geben Sie ihren RNG-Algorithmus als mathematische Formel an.}
+\item{Was ist der Ausgabe-Wertebereich ihres PRNG?}
+\item{Wie hoch ist die Entropie ihres PRNG?}
+\item{Schätzen Sie ihren PRNG als gut ein? Warum?}
+\end{enumerate}
+%---------------------------------------------------------------------------------------------------------
+\section{Entropiequellen und Entropiepools}
+\begin{enumerate}[label=(\alph*)]
+\item{Finden Sie drei weitere Entropiequellen, außer den in der Vorlesung vorgestellten, die als Entropiequellen für Computer genutzt werden könnten.}
+\item{Diskutieren Sie die Vor-/Nachteile ihrer gefundenen Entropiequellen.}
+\item{Was sind die Unterschiede zwischen Entropiequellen und Entropiepools?}
+\end{enumerate}
+%---------------------------------------------------------------------------------------------------------
+\section{Kryptographisch sichere Zufallszahlengeneratoren (CSPRNG)}
+\begin{enumerate}[label=(\alph*)]
+\item{Was sind die algorithmischen Anforderungen an einen CSPRNG (Stichworte reichen aus)?}
+\item{Erläutern Sie die beispielhafte, schematische Konstruktionen eines CSPRNG aus der Vorlesung.}
+\end{enumerate}
+%---------------------------------------------------------------------------------------------------------
+\section{CSPRNG verwenden}
+Für die folgende Aufgabe ist ihnen freigestellt, ob sie in der Konsole oder in einer Programmiersprache ihrer Wahl arbeiten.
+\begin{enumerate}[label=(\alph*)]
+\item{Erzeugen Sie eine kryptographische sichere Zufallszahl mit 256 Bit Länge in HEX-Kodierung.}
+\item{Warum ist ihre Zufallszahl kryptographisch sicher? Welcher CSPRNG wurd verwendet (Bsp. \texttt{/dev/urandom} in Linux)?}
+\item{Zeigen und erläutern Sie im Praktikum ihre Konsoleneingaben oder ihren lauffähigen Programmcode.}
+\end{enumerate}
+%---------------------------------------------------------------------------------------------------------
+\section{Taubenschlagprinzip}
+\begin{enumerate}[label=(\alph*)]
+\item{Erläutern Sie das Taubenschlagprinzip in eigenen Worten.}
+\item{Sind Hash-Funktionen surjektiv, injektiv oder bijektiv? Warum?}
+\end{enumerate}
+%---------------------------------------------------------------------------------------------------------
+\section{Geburtstagsparadoxon}
+Sei $f(x)$ eine Hash-Funktion, die auf einen Wertebereich von $0$ bis $2^{1586}$ abbildet. Nutzen Sie das in der Vorlesung vorgestellte Geburtstagsparadoxon um die folgenden zwei Aufgaben zu lösen.
+\begin{enumerate}[label=(\alph*)]
+\item{Wie viele Eingabewerte müssen ausprobiert werden, um mit 50\% Wahrscheinlichkeit eine Kollision zu finden?}
+\item{Wie viele Eingabewerte müssen ausprobiert werden, um mit 90\% Wahrscheinlichkeit eine Kollision zu finden?}
+\end{enumerate}
+%---------------------------------------------------------------------------------------------------------
+\section{Hashfunktionen: Eigenschaften}
+\begin{enumerate}[label=(\alph*)]
+\item{Was sind die vier grundlegenden Eigenschaften von Hashfunktionen?}
+\item{Warum sind Hash-Funktionen kollisionsresistent und nicht kollisionsfrei? Und warum ist Kollisionsresistenz in der Praxis ausreichend?}
+\end{enumerate}
+%---------------------------------------------------------------------------------------------------------
+\section{PRNG-Kongruenzgenerator:\\ Implementierung und Auswertung}
+In dieser Aufgabe implementieren Sie einen einfachen linearen Kongruenzgenerator. Die induktive Definition für den Generator ist:
+\[x_{0} = seed\]
+\[x_{i+1} = a \cdot x_{i} + b \mod m\]
+Im StudIp ist das Grundgerüst (Python3) für Sie zum download hinterlegt (\texttt{Prng.py}).\\
+Der (vorgegebene) Konstruktor \texttt{\_\_init\_\_(self, seed, a, b, m)} erhält den seed und die Parameter $a, b, m$ des Kongruenzgenerators. Mit der Funktion \texttt{reseed(self, seed)} kann der Generator re-seeded werden (zurücksetzen). Die Main-Funktion probiert ihre Implementierung mit $seed = 5$ und $a = 7, b = 12, m = 212$ für die ersten 10 Zahlen aus. Als Test für Ihre Implementierung sollte damit das Zahlenarray \[[47, 129, 67, 57, 199, 133, 95, 41, 87, 197]\] ausgegeben werden.
+\begin{enumerate}[label=(\alph*)]
+\item{Es sind drei Funktionen von Ihnen zu implementieren:\\
+\texttt{getNextNumber(self)}: Gibt die nächste Zufallszahl zurück\\
+\texttt{getArray(self, n)}: Gibt ein "`nächste Zufallszahlen"'-Array der Länge n zurück\\
+\texttt{getPeriodLength(self):} Findet die Länge der Periode des PRNG\\}
+\item{Welche Länge hat die Periode des PRNG mit den obigen Parametern (5, 7, 12, 212)?}
+\end{enumerate}
+%---------------------------------------------------------------------------------------------------------
+\end{document}

@@ -1,0 +1,58 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage{german}
+\usepackage{ae}
+\usepackage{aecompl}
+\usepackage[utf8]{inputenc}
+\usepackage{amssymb}
+\usepackage{amsfonts}
+\usepackage{amsmath}
+\usepackage{amsthm}
+\usepackage{graphicx}
+\usepackage{geometry}
+\usepackage{color}
+\usepackage{enumerate}
+\usepackage{uebungen}
+\usepackage{algorithm}
+\usepackage{algorithmic}
+\usepackage{courier} %for bold tt fonts
+\usepackage{framed}
+
+\input{config.tex}
+
+\renewcommand{\thesection}{\underline{Aufgabe \blattno.\arabic{section}}}
+\newcommand{\tmpsection}[1]{}
+\let\tmpsection=\section
+\renewcommand{\section}[1]{\tmpsection{(#1):}}
+\renewcommand{\labelenumi}{(\theenumi)}
+\renewcommand{\labelitemi}{-}
+
+\newcommand{\smalltexttt}[1]{\texttt{\small #1}}
+
+% Seitenaufteilung
+\geometry{top=2.5cm, left=2.5cm, right=2.5cm, bottom=3.5cm}
+
+% Kein Einschub der ersten Zeile
+\parindent=0ex
+
+\begin{document}
+
+
+
+\thispagestyle{empty}
+\hochschule \\
+\fachbereich \\
+\autor \\
+
+\vspace{.5\baselineskip}
+
+\begin{center}
+   {\Large
+   \textbf{\vorlesung}}\\
+   \textbf{\semester\\
+   \lvnr\\
+   \vspace{.5\baselineskip}
+   Aufgabenblatt~\blattno\\
+   Bearbeitungszeit \bearbeitungszeit\\
+   \abgabe}\\
+\end{center}

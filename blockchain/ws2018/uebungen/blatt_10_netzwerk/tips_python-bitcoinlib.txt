@@ -1,0 +1,10 @@
+pip(3) install python-bitcoinlib
+
+Do not install only bitcoinlib!
+
+Check with:
+pip show python-bitcoinlib
+Must be version 0.10.xx from peter todd
+
+
+

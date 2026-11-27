@@ -1,0 +1,55 @@
+\newcommand{\blattno}{9}
+\newcommand{\bearbeitungszeit}{1 Woche}
+\newcommand{\abgabe}{Thema: Proof of Work, Difficulty}
+
+\input{preamble.tex}
+
+\section{Proof of Work}
+Bitcoin und viele andere Kryptowährungen verwenden Proof of Work (PoW). Beantworten Sie die folgenden Fragen in eigenen Worten. 
+\begin{enumerate}[label=(\alph*)]
+\item{Was ist in PoW die Arbeit (Work) und welche Resource ist der Einsatz für diese Arbeit?}
+\item{Was wird mit PoW bewiesen ?}
+\item{Wie hängen PoW und Unveränderlichkeit zusammen?}
+\item{Gibt es andere Proof-Systeme? Wenn ja, welche? Und was wird anstelle der Arbeit verwendet?}
+\end{enumerate}
+\section{Difficulty}
+Die weltweit eigesetzte Hash-Rechenkapazität (Hashpower) im Bitcoin Netzwerk kann steigen oder fallen, indem mehr oder weniger Knoten mitrechnen. Trotzdem wird im Bitcoin Netzwerk ca. alle 10 Minuten ein gültiger Block gefunden (berechnet). Um diese Blockzeit möglichst konstant zu halten, ist der Parameter Difficulty in Bitcoin implementiert.
+\begin{enumerate}[label=(\alph*)]
+\item{Wie hängen die Difficulty und der Hashwert eines korrekten Blocks zusammen?}
+\item{Wozu wird das Attribut Nonce im Block benötigt?}
+\item{Eine weit verbreitete Ansicht ist, dass die Difficulty die führenden Nullen im Block-Hashwert angeben. Stimmt das genau? Wenn nein, was gibt die Difficulty genau an?}
+\item{Die folgende Abbildung ist ein Screenshot von der Webseite \\ \url{https://live.blockcypher.com} \\ mit der Detailanzeige von Block Nummer 539211 aus dem Bitcoin Netzwerk. In der Abbildung sind der Block-Hashwert und die Difficulty markiert. Rechnen sie unter Angabe ihrer Rechenschritte nach, dass der Block-Hashwert die Difficulty-Bedingung erfüllt.\\ Hinweise: Sie können den Block auch selbst in einem Blockexporer suchen und die Zahlen mit Copy-and-Paste herauskopieren. Und Python kann mit großen Zahlen umgehen.}
+\end{enumerate}
+Block-Hashwert (539211) in HEX:\\
+000000000000000000034bc1c895cf7cfebb6d37b0b8b63eddb84b8e4ab07cea\\ \\
+Block-Difficulty (539211) in Dezimal: 388618029\\ 
+\begin{figure}[h]
+	\centerline{\includegraphics[scale=0.55]{pics/blockexplorer.pdf}}
+%	\caption{buildBlockchain()}
+	\label{fig:Block Nummer 539211}
+\end{figure}
+\begin{enumerate}[resume*]
+\item{Angenommen die weltweite Hashpower im Bitcoin Netzwerk steigt über einen längeren Zeitraum. Fällt oder steigt dann die Difficulty?}
+\end{enumerate}
+\section{Ketten Walter und PoW: Implementierung}
+Die, aus Blatt 05 bekannte Firma "`Ketten-Walter"' bittet Sie um die Erweiterung ihrer Implementierung. Diesmal soll das bestehende Projekt um Proof of Work (PoW) erweitert werden. Die Dateien hierzu sind wieder als tar.gz-Archiv im StudIP für Sie zum download hinterlegt. Im Archiv sind wieder die folgenden Dateien enthalten:\\ \\
+- transaction.py\\
+- block.py\\
+- blockchain.py\\
+- blockchainclient.py\\
+- buchhaltung.csv\\
+- Doxygen Dokumentation (Start über index.html)\\ \\
+Zur Vorbereitung ihrer Arbeit wurden die folgenden Änderungen schon erledigt. Alle Änderungen des Quellcodes von Blatt 05 sind mit den Kommentaren \texttt{NEU IN BLATT 09 und ENDE NEU} in Code markiert.\\ \\
+\textbf{buchhaltung.csv: } keine Änderungen.\\ \\
+\textbf{transaction.py: } keine Änderungen.\\ \\
+\textbf{block.py: } Ein Nonce Attribut wurde im Konstruktor hinzugefügt. Die neue Funktion \texttt{setNonce(nonce)} wurde hinzugefügt. In der Funktion \texttt{getBlockHash()} wurde das Nonce Attribut mit in die Berechnung des Block-Hashwerts übernommen und die Funktion \texttt{printOut()} schreibt jetzt auch das Nonce Attribut in die Konsole.\\ \\
+\textbf{blockchain.py:} Die Blockchain Klasse enthält jetzt das neue Difficulty Attribut und bekommt dieses im Konstruktor als Parameter übergeben. Der Genesis-Block wird mit $Nonce = 0$ erstellt. Die Difficulty der Blockchain kann mit der neuen Funktion \texttt{getDifficulty()} ausgelesen werden. \texttt{printOut} enthält jetzt auch das Difficulty Attribut.\\ \\
+\textbf{blockchainclient.py: } Der Konstruktor erhält Difficulty als Parameter und gibt diesen bei Erstellung der Blockchain weiter. Die Funktion \texttt{buildBlockchain()} wurde erweitert. Der aktuelle Block wird nun nicht mehr einfach ohne Prüfung des Hashwerts erstellt, sondern das finden eines gültigen Block-Hashwerts wird jetzt durch die neue Funktion \texttt{mineBlock(block)} erledigt. Wird kein passender Nonce gefunden ($Nonce = -1$), bricht das Programm mit einer Fehlermeldung ab.\\
+Die Main-Funktion wurde um mehrere Funktionaliäten erweitert. In einer Schleife werden nacheinander verschiedene Difficulty-Werte aus dem Bereich von \texttt{diffStart} bis \texttt{diffEnd} für die Blockchain ausprobiert. Mit steigender Difficulty wird ihr PC länger rechnen. Spielen sie ruhig mit diesen Werten. Auf einem aktuellen Vier-Kern System waren Difficulty Werte bis zu 25 (bits) durchaus noch im Rahmen des Möglichen (Rechenzeit unter einer Stunde). Ausserdem zeichnet die Main-Funktion nach den Durchläufen mit unterschiedlichen Difficulty Werten einen pyplot-Graphen über die Berechnungszeit pro Block.\\ \\
+\textbf{Und hier beginnt Ihr Auftrag:}\\
+Wieder ist eine Funktion nicht implementiert. Es handelt sich um die Funktion \texttt{mineBlock(block)} in der Klasse \texttt{Blockchainclient}. Diese Funktion soll für einen Block den Hashwert finden, der die Difficulty erfüllt (wie PoW). Hierzu steht im Block das neue Attribut \texttt{Nonce} zur Verfügung. Anfangend bei $Nonce=0$ soll der Hashwert des Blocks berechnet und auf Gültigkeit mit der angegebenen Difficulty geprüft werden. Ist die Difficulty Bedingung erfüllt, wird \texttt{Nonce} zurückgegeben. Ist die Bedingung nicht erfüllt, wird Nonce um 1 inkrementiert und wieder ausprobiert. Solange, bis ein Nonce mit gültigem Hashwert gefunden wurde. Wird im Bereich der, mit Python möglichen Int-Zahlen (sys.maxsize) kein passender Nonce Wert gefunden, soll -1 zurückgegeben werden.\\ \\
+Hier noch einige Bemerkungen zur \texttt{Nonce} und \texttt{Difficulty}:\\ \\
+\texttt{Nonce} ist ein Integerwert und kann mit \texttt{block.setNonce(nonce)} neu gesetzt werden. Danach wird auf den Block \texttt{block.getBlockHash()} aufgeführt und der Hashwert des Blocks kommt als HEX-String zurück. Dieser HEX-Wert kann dann mit der Difficulty auf Gültigkeit geprüft werden.\\  \\
+\texttt{Difficulty} ist in dieser Implementierung \textbf{nur die Anzahl der führenden Null-bits}, anders als in Bitcoin. Zur Prüfung, ob der berechnete Block-Hashwert gültig ist, kann der Hashwert (HEX-String) in das Binärformat gewandelt und danach die Anzahl der führenden Null-bits mit der Difficulty verglichen werden. Damit Sie nicht zu lange rumprobieren müssen, ist hier die Zeile zur Wandlung vorgegeben:\\ \\
+\texttt{hashBinary = bin(int(hashHex, 16))[2:].zfill(256)}\\ \\
+\end{document}

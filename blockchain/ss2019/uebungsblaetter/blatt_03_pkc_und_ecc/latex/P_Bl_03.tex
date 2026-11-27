@@ -1,0 +1,74 @@
+\newcommand{\blattno}{3}
+\newcommand{\bearbeitungszeit}{1 Woche}
+\newcommand{\abgabe}{Thema: Public-Key-Kryptographie und elliptische Kurven Kryptographie}
+
+\input{preamble.tex}
+\textbf{Anmerkungen zu diesem Übungsblatt:}\\ \\
+Im Buch "`Kryptowährungen für Informatiker"' von H.Heckmann und T.Knoll ist das Kapitel über Public-Key-Kryptographie und elliptische Kurven noch nicht fertig. Verwenden Sie für diese Themen andere Lern- und Recherchematerialien. Z.Bsp. Die Vorlesungsfolien oder das Buch "`Mastering Bitcoin"' von A.Antonopoulus. Eine weitere, gute Quelle ist das Buch "`Kryptographie verständlich"' von Christoph Paar. Dies ist in der Hochschul-Bibiliothek auch als eBook verfügbar.
+%---------------------------------------------------------------------------------------------------------
+\section{Klassische Kryptographie: Kerckhoffs Prinzip}
+\begin{enumerate}[label=(\alph*)]
+\item{Was besagt Kerckhoffs Prinzip?}
+\item{Aus welchem Jahr stammt dieses Prinzip?}
+\end{enumerate}
+%---------------------------------------------------------------------------------------------------------
+\section{Public-Key-Kryptographie: Begriffe}
+Beschreiben Sie die folgenden Punkte möglichst kurz mit eigenen Worten:
+\begin{itemize}
+\item[$\bullet$]{Asymmetrische Kryptographie}
+\item[$\bullet$]{Privater Schlüssel}
+\item[$\bullet$]{Öffentlicher Schlüssel}
+\end{itemize}
+%---------------------------------------------------------------------------------------------------------
+\section{Elliptische Kurven - Grundlagen}
+Die Elliptische Kurven Kryptographie (Elliptic Curve Cryptography - ECC) wird in Bitcoin zur Ableitung von Schlüsseln und für digitale Signaturen (ECDSA) verwendet. Ver- und Entschlüsselung von Nachrichten ist mit ECC auch möglich, wird hier aber nicht betrachtet. \\ \\
+Um einige wichtige Grundlagen dieser Thematik zu festigen, beantworten Sie bitte folgende Fragen:
+\begin{enumerate}[label=(\alph*)]
+\item Was sind elliptische Kurven?
+\item Welche Operationen auf elliptischen Kurven gibt es? Benennen und skizzieren Sie diese als geometrische Berechnung (über $R$) in Abbildung \ref{fig:ecc_ops}.
+\begin{figure}[!h]
+    \centerline{\includegraphics[scale=0.66]{pics/ecc_curves.pdf}}
+    \caption{Operationen innerhalb einer elliptischen Kurve}
+    \label{fig:ecc_ops}
+\end{figure}
+\item Benennen Sie die Einwegfunktion in ECC und deren Bestandteile.
+\item Was ist das Problem des diskreten Logarithmus in ECC?
+\item Geben Sie die Definition der Kurve \glqq secp256k1\grqq\ mit den Parametern $a,b,p$ an.
+\end{enumerate}
+%---------------------------------------------------------------------------------------------------------
+\section{Elliptische Kurven - Berechnung}
+Gegeben sei die elliptische Kurve über $\mathbb{Z}_{17}$  (Gleichung \ref{ecc1}):
+\begin{equation}\label{ecc1}
+E: y^2 = x^3 + 2x + 2
+\end{equation}
+\begin{enumerate}[label=(\alph*)]
+\item Zeigen Sie, dass die Bedingung $4a^3 + 27b^2 \neq 0$ erfüllt ist.
+\item Berechnen Sie $(13, 7) + (6, 3)$.
+\item Verdoppeln Sie den Punkt $P = (5, 1)$. Verifizieren Sie, dass der berechnete Punkt $2P$ tatsächlich auf E liegt.
+\end{enumerate}
+
+%---------------------------------------------------------------------------------------------------------
+\section{Elliptische Kurven - Implementierung der Schlüsselerzeugung}
+Kryptowährungen verwenden kryptographische Schlüsselpaare. Der Besitzer des privaten Schlüssels ist dazu berechtigt Guthaben auszugeben, das an den Hash des zugehörigen öffentlichen Schlüssel versandt wurde. Erstellen Sie eine Pythonanwendung, die:
+\begin{enumerate}
+\item Aus einem sicheren Zufallszahlengenerator 32 Byte entnimmt, dies ist der private Schlüssel.
+\item Aus den privaten Schlüssel einen öffentlichen Schlüssel auf der Kurve \glqq secp256k1\grqq\ ableitet.
+\item \textbf{(Optional:)} Den öffentlichen Schlüssel in die komprimierte Darstellungsform umwandelt.
+\begin{itemize}
+\item Die komprimierte Darstellung wurde in der Vorlesung noch nicht besprochen, ist aber für Bitcoin wichtig. Wie die Komprimierung funktioniert, können Sie im Buch "`Kryptowährungen für Informatiker"' in Kapitel 5.4.2 (Komprimierter öffentlicher Schlüssel) nachlesen.
+\end{itemize}
+\end{enumerate}
+
+Sie können testen ob ihre Implementierung einen korrekten öffentlichen Schlüssel (Punkt auf der Kurve) erzeugt, indem Sie für den privaten Schlüssel \glqq 1\grqq\ verwenden. Sie sollten dabei folgendes Ergebnis erhalten (den Generatorpunkt \footnote{\url{http://www.secg.org/sec2-v2.pdf}}):
+\begin{equation}
+\begin{split}
+x &= \texttt{79BE667E F9DCBBAC 55A06295 CE870B07 029BFCDB 2DCE28D9 59F2815B 16F81798} \\
+y &= \texttt{483ADA77 26A3C465 5DA4FBFC 0E1108A8 FD17B448 A6855419 9C47D08F FB10D4B8}
+\end{split}
+\end{equation}\mbox{}\\
+\textit{Hinweise:
+\begin{itemize}
+\item Mit dem Paket \glqq os\grqq\ können kryptographisch sichere Zufallszahlengeneratoren des Betriebssystems ausgelesen werden.
+\item Mit dem Paket \glqq fastecdsa \footnote{\url{https://pypi.org/project/fastecdsa/}}\grqq\ kann ein öffentlicher Schlüssel einfach abgeleitet werden.
+\end{itemize}}
+\end{document}

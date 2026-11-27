@@ -1,0 +1,199 @@
+\newcommand{\blattno}{1}
+\newcommand{\bearbeitungszeit}{2 Wochen}
+\newcommand{\abgabe}{Abgabetermin: 06.11.2017, 4:00 Uhr}
+
+\input{preamble.tex}
+
+\section{Repository}
+
+In diesem Praktikum werden die Abgaben in einem zentralen SVN-Repository verwaltet. Die
+Praktikumsleiter legen dazu für jedes Übungsblatt eine Vorlage an, die Sie am Anfang der
+Übung auschecken müssen. Machen Sie sich mit der Handhabung von SVN vertraut.
+Weiterführende Hilfe finden Sie dazu im Wiki des Studiengangs und im Internet, z.B.:
+
+\url{https://www-intern.cs.hs-rm.de/publicwiki/index.php/Hauptseite}
+
+
+In den Vorlagen finden Sie eine einheitliche Projektstruktur vor, die Sie nicht verändern
+dürfen. Das Projekt beinhaltet i.d.R. Templates für alle Quelldateien und die anzulegende
+Dokumentation, sowie ein Makefile, um das Projekt mit den gewünschten Compiler-Settings
+unter Linux zu kompilieren:
+
+\begin{tabular}{lc}
+\texttt{https://svn.cs.hs-rm.de/svn/bs\yr\_mmust001/1/} & Vorlage Aufgabenblatt 1\\
+\texttt{https://svn.cs.hs-rm.de/svn/bs\yr\_mmust001/2/} & Vorlage Aufgabenblatt 2\\
+\texttt{https://svn.cs.hs-rm.de/svn/bs\yr\_mmust001/3/} & Vorlage Aufgabenblatt 3\\
+\dots & \dots\\
+\end{tabular}
+
+Initialer Checkout der Aufgaben aus dem Repository (mit Ihrer Nutzerkennung):
+
+\texttt{\$ svn checkout https://svn.cs.hs-rm.de/svn/bs\yr\_}\textbf{\texttt{mmust001}}\texttt{/}
+
+Aktualisierung des Repositorys:
+
+\texttt{\$ svn update}
+
+Anzeigen der lokalen Änderungen:
+
+\texttt{\$ svn diff}
+
+Speichern der lokalen Änderungen im Repository (wichtig!):
+
+\texttt{\$ svn commit}
+
+Bei Problemen mit dem SVN-Zugang wenden Sie sich bitte an die Laboringenieure.
+
+\newpage
+\section{UNIX-Kommandos}
+
+Wiederholen Sie den Umgang mit den allgemeinen UNIX-Kommandos. Im Weiteren wird die
+Kenntnis des praktischen Umgangs mit dem UNIX-System auf Kommandoebene als bekannt
+vorausgesetzt. Sie können sich z.B. orientieren an:
+
+\begin{itemize}
+\item Online-Dokumentationsprojekt SelfLinux (\url{http://www.selflinux.org/selflinux/})
+\item Single Unix Specification (siehe Materialliste oder \url{http://www.opengroup.org})
+\end{itemize}
+
+Machen Sie sich weiterhin mit den sogenannten Manual-Pages in einem Unix-System vertraut.
+Die Manual-Pages sind in Gruppen organisiert. Gruppe 1 behandelt UNIX Kommandos,
+Gruppe 2 die Systemdienstschnittstelle, Gruppe 3 die Dokumentation der C-Bibliotheken, etc.
+Der Befehl \texttt{apropos} auf der Kommandozeile zeigt für ein Stichwort die vorhandenen
+Manual-Pages an. Das Kommando \texttt{man} zeigt die jeweilige Manual-Page an:
+
+\texttt{\$ apropos printf}
+
+\texttt{\$ man 3 printf}
+
+\section{Programmierstil}
+
+Im weiteren Verlauf des Praktikums wird davon ausgegangen, dass Sie sich einen auch für andere
+Personen lesbaren Programmierstil angewöhnt haben (vgl. Prof. Reith: C-Programmierrichtlinie
+zu "`Algorithmen und Datenstrukturen"', SS 2014). Falls Sie noch
+unsicher sein sollten, beachten Sie bevorzugt diesen Style Guide. Alternativ kann auch z.B. der
+kleine Style Guide für C/C++ genutzt werden, der unter Materialien ebenfalls bereitgestellt
+wird.
+
+
+\section{Fehlerbehandlung}
+
+Beachten Sie, dass UNIX-Systemaufrufe
+den Status der ausgeführten Operation
+über ihren Rückgabewert
+zurückliefern.
+I.d.R. wird eine erfolgreiche Operation durch die Zahl 0 oder einen positiven
+Integer angezeigt. Bei Fehlern wird dagegen der Wert -1 zurückgeliefert.
+Weitergehende Fehlermeldungen können mittels der Systemvariable \texttt{errno}
+bzw. über die Hilfsfunktion \texttt{perror()} ausgegeben werden:
+
+\begin{verbatim}
+    ...
+    fd = open("dateiname", O_RDONLY);
+    if (fd == -1) {
+        perror("Fehler bei open");
+        exit(EXIT_FAILURE);
+    }
+    ...
+\end{verbatim}
+
+Die Fehlerprüfungen sind wichtig für das Praktikum.
+Sie sollten nach \emph{jedem} Systemaufruf durchgeführt werden!
+
+
+\section{Ungepufferte Dateiein-/ausgabe}\label{a:1:4}
+
+In dieser Übung wird der Umgang mit Dateien mittels UNIX-Systemaufrufen geübt.
+Unterscheiden Sie zwischen Systemaufrufen und vergleichbaren Bibliotheksfunktionen der
+ANSI C Standard-I/O-Bibliothek. Beachten Sie die notwendigen Header-Dateien. Zur
+Beschreibung der Systemaufrufe sei auf die Manual-Pages, Kapitel 2, verwiesen. Beachten Sie,
+dass Systemaufrufe i.d.R. mit den Rückgabeparametern auch Fehler anzeigen. Diese müssen
+überprüft werden, ansonsten wird das Programm in der Beurteilung durch den
+Praktikumsleiter abgewertet.
+
+
+\begin{tabular}{|l|c|}
+\hline
+\smalltexttt{int open(const char *name, int oflag);} bzw.        &Öffnen einer Datei\\
+\smalltexttt{int open(const char *name, int oflag, mode\_t mode);}&\\
+\hline
+\smalltexttt{int creat(const char *name, mode\_t mode);} analog & Erzeugen einer neuen Datei\\
+\smalltexttt{int open(name, O\_WRONLY|O\_CREAT|O\_TRUNC, mode)}& \\
+\hline
+\smalltexttt{int close(int fd);}&Schließen einer Datei\\
+\hline
+\smalltexttt{ssize\_t read(int fd, void *buf, size\_t nbytes);}& Lesen aus einer Datei\\
+\hline
+\smalltexttt{ssize\_t write(int fd, const void *buf, size\_t nbytes);}& Schreiben in eine Datei\\
+\hline
+\smalltexttt{off\_t lseek(int fd, off\_t offset, int whence);}& Positionieren in einer Datei\\
+\hline
+\end{tabular}
+
+\begin{enumerate}
+
+\item \label{a:1:4:a} Schreiben Sie ein C-Programm \texttt{mybcp.c} , das eine beliebige Datei byteweise kopiert. Der
+Name der Quelldatei und der Name der Zieldatei sollen beim Programmaufruf über die
+Kommandozeile übergeben werden, d.h. ein Aufruf des Programms lautet
+\texttt{mybcp \textsl{myfromfile mytofile}}. Zunächst soll die erzeugte Datei Lese- und
+Schreibrecht für den Eigentümer besitzen, keine Rechte für alle anderen.
+
+\item  Schreiben Sie ein Programm \texttt{mybappend.c}, das den Inhalt einer Datei byteweise an eine
+bestehende Datei anfügt. Die Namen der Ausgangs-/Zieldatei sowie der anzufügenden
+Datei sollen wieder beim Programmaufruf über die Kommandozeile übergeben werden.
+
+\item Modifizieren Sie Ihr Programm aus (\ref{a:1:4:a}) so zu einem Programm \texttt{myrevbcp.c}, dass die
+erzeugte Datei die Folge der Bytes in umgekehrter Reihenfolge enthält (\texttt{seek()} verwenden).
+Hinweis: Sie können Ihre Implementierung prüfen,
+in dem Sie eine Datei \emph{zweimal} umkehren
+und das Endergebnis mit der Ursprungsdatei
+mit Hilfe des Dienstprogramms \texttt{diff} vergleichen.
+
+\item \label{a:1:4:d} Modifizieren Sie Ihr Programm aus (\ref{a:1:4:a}) so zu einem Programm \texttt{mycp.c},
+dass die Puffergröße in einem \texttt{read()} bzw. \texttt{write()} Systemaufruf
+über die Kommandozeile
+wählbar ist (Aufruf \texttt{mycp \textsl{myfromfile mytofile buffersize}}).
+
+\end{enumerate}
+
+
+\newpage
+\section{Einfache Dateiattribute}\label{a:1:5}
+
+\begin{tabular}{|l|c|}
+\hline
+\smalltexttt{int stat(const char *name, struct stat *buf);} bzw.&Ermitteln von Dateiattributen\\
+\smalltexttt{int fstat(int fd, struct stat *buf);}&\\
+\hline
+\smalltexttt{int truncate(const char *name, off\_t length);} bzw.&Setzen der Dateilänge\\
+\smalltexttt{int ftruncate(int fd, off\_t length);}&\\
+\hline
+\end{tabular}
+
+\begin{enumerate}
+
+\item Schreiben Sie ein C-Programm \texttt{filelength.c}, das die Länge einer Datei ausgibt, deren
+Namen über die Kommandozeile übergeben wird. Vergleichen Sie Ihre Ausgabe mit der
+Ausgabe von \texttt{ls}.
+
+\item Schreiben Sie ein C-Programm \texttt{grow.c}, das die Länge einer Datei
+auf die angegebene Größe setzt.
+Der Name der Datei sowie die Dateilänge werden über die Kommandozeile übergeben
+(Aufruf \texttt{grow \textsl{bigfile length}}).
+Falls die Datei nicht existiert, soll sie mit Lese- und Schreibrechten
+für den Eigentümer neu angelegt werden.
+
+\item \label{a:1:5:b} Modifizieren Sie Ihr Programm \texttt{mycp.c}
+aus \ref{a:1:4} (\ref{a:1:4:d}) so, dass die Rechtefestlegungen
+von Originaldatei und kopierter Datei identisch sind.
+
+\item Modifizieren Sie Ihr Programm \texttt{mycp.c} aus (\ref{a:1:5:b}) so,
+dass eine entsprechende Fehlerausgabe erfolgt,
+wenn es nicht auf reguläre Dateien angewendet wird.
+
+\end{enumerate}
+
+
+\textbf{Vergessen Sie nicht, Ihre erzeugten Dateien im Projekt einzuchecken!}
+
+\end{document}

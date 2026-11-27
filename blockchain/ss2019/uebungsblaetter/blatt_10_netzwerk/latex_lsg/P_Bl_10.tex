@@ -1,0 +1,103 @@
+\newcommand{\blattno}{10}
+\newcommand{\bearbeitungszeit}{1 Woche}
+\newcommand{\abgabe}{Thema: Netzwerk}
+
+\input{preamble.tex}
+
+%\textcolor{orange}{ORANGE: Für Bachelor 10cp}\\
+%\textcolor{red}{RED: Für Master}
+
+
+\section{Grundlagen}
+Bearbeiten Sie folgende Aufgaben:
+
+\begin{enumerate}[label=(\alph*)]
+\item {Was kennzeichnet ein P2P Netzwerk? Was sind die grundlegenden, zu lösenden Probleme?}\\
+LSG: Flache Topolgie, keine zentrale Instanz, lose Kopplung.\\
+LSG: Entdecken (Discovery), vergessen(forget), lokale Peerliste.\\
+\item {Was ist eine lose Netzwerkkopplung?}\\
+LSG: Teilnehmen und Verlassen auf eigenen Wunsch, zu selbstbestimmtem Zeitpunkt.\\
+\item {Erläutern Sie den Unterschied zwischen "`vollständig verbundenen"' und "`verbundenen"' Netzwerk-Graphen.}\\
+LSG: Vollständig verbunden heisst jeder mit jedem verbunden. Nur verbunden heisst, es gibt einen Pfad von jedem zu jedem (keine separierten Teilnetze).\\
+\item {Wie finden sich Peers im Bitcoin Netzwerk?}\\
+LSG: Initale Peerliste im Sourcecode. Danach bei Nachbarn rumfragen. Nachrichtentyp: addr.\\
+\item {Nennen Sie einige Beispiele für Nachrichten die zwischen den Netzwerkteilnehmern versandt werden.}\\
+LSG: Siehe Folien, ab 8-29\\
+\item {Erläutern Sie, wie die drei Eigenschaften "`Dezentral"', "`Vertrauenslos"' und "`Zugangsberechtigungslos"' durch das Bitcoin-Netzwerk unterstützt werden.}\\
+LSG: Diskussion im Praktikum.\\
+Beispiele:\\
+P2P, flache Topologie, keine zentrale Instanz = Dezentral \\
+Protokoll (Serialisierungen) verbindlich + alles selbst verifizieren + keine zentrale Instanz = Vertrauenslos\\
+Nur Zufallszahl notwendig + keine staatliche ID benötigt = Zugangsberechtigungslos\\
+\item {Welche Nachrichten müssen möglichst schnell durch das gesamte Bitcoin-Netzwerk propagiert werden?}\\
+LSG: Gültigen Blockkandidat gefunden.
+\end{enumerate}
+
+
+\section{Bootstrap}
+Betrachten Sie in dieser Aufgabe den Startvorgang (Bootstrap) eines Bitcoin-Clients.
+\begin{enumerate}[label=(\alph*)]
+\item {Welche Schritte durchläuft ein Bitcoin Client während des Bootstraps? Wann ist der Bootstrap vollständig?}\\
+Das haben wir nur mit den wichtigsten Schrittten gemacht. Vollständiger Bootstrap wäre zu viel.\\
+LSG: Siehe Folie 8-38\\ 
+\item {Erläutern Sie mit einer Zeichnung den initialen 3-Way Handshake. Welche Daten werden dabei ausgetauscht?}\\
+LSG: version, verack + version, verack\\
+\item {Wie bringt sich ein Bitcoin-Client auf den aktuellen Stand der globalen Blockchain? Erläutern Sie diesen Vorgang möglichst detailiert, gerne mit einer Zeichnung.}\\
+LSG: Mit den Nachrichtentypen getblocks, getdata, inv und block. Manche davon können auch ohne Aufforderung versendet werden (Bsp. inv).\\
+Skizze: Siehe Folie 8-41
+\end{enumerate}
+
+
+\section{Gossip Protokoll}
+Gegeben sei ein sehr großes Peer-to-Peer Netzwerk. Zur Verbreitung von neuen Datenbeständen wird in diesem Netzwerk das Gossip Protokoll verwendet. Jeder Peer ist mit (nur) 7 Nachbarn verbunden und neue Daten werden alle 90 Sekunden an die Nachbarn weiterverbreitet.\\
+\begin{enumerate}[label=(\alph*)]
+\item {Berechnen Sie die maximale Anzahl Peers, die die neuen Daten nach 15 Minuten erhalten haben könnten.}\\
+LSG:\\
+15 Minuten = 10 * 90 Sekunden\\
+$7^{10} = 282.475.249$\\
+\item {Warum ist diese Anzahl in Wirklichkeit sehr viel kleiner?}\\
+LSG: Die Zahl aus a) ist viel zu hoch, da hier angenommen wurde, dass immer 7 Teilnehmer informiert werden die die Nachricht noch nicht kannten.\\
+Genaue Angabe ist im Livenetzwerk nicht möglich.\\
+\end{enumerate}
+
+
+\section{Ein kleiner Bitcoin Knoten: Implementierung}
+In dieser Aufgabe implementieren Sie die ersten Schritte zu einem eigenen, kleinen Bitcoin Knoten. Wie in der Vorlesung vorgestellt, kommuniziert das Bitcoin-Netzwerk nach einem verbindlichen Protokoll. Die Netzwerk Nachrichten (Umschlag) und die Nachrichtentypen (Payload) sind in ihrem serialisierten Formaten definiert. Die Protokolldefinitionen finden Sie unter
+\begin{center}
+\url{https://en.bitcoin.it/wiki/Protocol_documentation}
+\end{center}
+Im StudIP ist die Datei \texttt{btc\_simple\_client.py} hinterlegt. Nutzen Sie diese Datei als Startpunkt für ihre eigene Implementierung. \texttt{btc\_simple\_client.py} erstellt eine socket-Verbindung zum Testnet-Knoten (thorstenknoll.de:18333), sendet eine version-Nachricht und empfängt die ersten Antworten vom Testnet-Knoten. Die Antworten werden noch nicht geparst, sondern nur als Bytes angezeigt.\\ \\
+Die Features ihrer Implementierung können Sie selbst bestimmen. Die folgende Aufgabenliste sind Vorschläge, wie sie vorgehen könnten:
+\begin{enumerate}[label=(\alph*)]
+\item Führen Sie die Datei \texttt{btc\_simple\_client.py} aus und verstehen Sie den Quellcode. Versuchen Sie Muster (Nachrichtentypen) in der Antwort des Testnet-Knotens zu erkennen.
+\item Implementieren Sie den initialien 3-Wege Handshake vollständig. Tip: Parsen der Antwort und \texttt{verack} zurücksenden.
+\item Implementieren Sie die Nachrichtentypen \texttt{ping} und \texttt{pong} und testen Sie diese.
+\item In den bisherigen Übungsblätter haben sie eigene serialisierte Transaktionen erstellt und mittels RPC an den Testnet-Knoten übertragen. Übermitteln Sie ihre Transaktionen nun über das Bitcoin-Netzwerkprotokoll. Tip: Nachrichtentyp \texttt{inv} kann auch intial (ohne Aufforderung) gesendet werden und \texttt{tx} ist der Container für Transaktionen.   
+\end{enumerate}
+\textbf{Allgemeine Hinweise:}
+\begin{itemize}
+\item {\texttt{bts\_simple\_client.py} arbeitet mit der Protokollversion 70015. Diese Protokollversion ist schon wesentlich neuer als in den Vorlesungsfolien vorgestellt. Nutzen Sie für ihre Implementierung unbedingt die oben angegebene URL zur Protokolldefinition.}
+\item {Die IP-Adressen für Sender und Empfänger sind als 0.0.0.0 angegeben. Unser Testnet-Knoten akzeptiert diese Dummy-Adressen. Das macht nicht jeder Bitcoin-Knoten.}
+\item {Sie werden auf die Datentypen \texttt{Varint} und \texttt{Varstr} stossen. Diese sind auch auf der Protokoll-Webseite beschrieben.}
+\item {Es könnte sich lohnen, für die Netzwerk-Nachrichten und Nachrichtentypen jeweils eine eigene Klasse zu erstellen. Diese enthalten dann die Funktionen \texttt{serialize} und \texttt{parse} für alle implementierten Typen (Redundanzvermeidung).}
+\item {Gutes Buch als Hilfestellung: "`Programming Bitcoin"' von "'Jimmy Song"' (Hauptsächlich Kapitel 10, Networking). Dieses Buch ist als ASCII-Doc lesbar unter \url{https://github.com/jimmysong/programmingbitcoin}. Die Python-Codebeispiele sind auch in dem Github-Projekt enthalten (Links im Text). Basierend auf diesen Beispielen wurde\\ \texttt{btc\_simple\_client.py} geschrieben.}
+\item {Der Zeitaufwand für diese Augabe hängt stark von ihrer erwünschten Funktionalität ab. Lassen sie sich nicht entmutigen (Netzwerkprogrammierung kann Nerven kosten) und probieren Sie mal, wie weit Sie kommen. Ihre Praktikumsleitung ist gerne für Sie da, schreiben Sie uns. \textbf{Viel Spaß!}}
+\end{itemize}
+Ab hier haben sie die ersten Funktionen eines eigenen Bitcoin-Wallets programmiert. Weitere Ideen (vielleicht auch für zukünftige Studienprojekte) wären:
+\begin{itemize}
+\item {Vollständige Blockchain aus dem Netzwerk empfangen und speichern.}
+\item {UTXO-Menge für eine Adresse extrahieren.}
+\item {Guthaben (UTXO-Untermenge) extrahieren und anzeigen.}
+\item {Tx-Fee Vorschlagsberechnung.}
+\item {Transaktionen automatisiert erstellen und übertragen.}
+\item {Blockexplorer als Webseite.}
+\end{itemize}
+
+\end{document}
+
+
+% Bitcoin Core: https://en.bitcoin.it/wiki/Bitcoin_Core
+% Bitcoin Core Github: https://github.com/bitcoin/bitcoin
+% Bitcoin Core Konfigurieren: https://en.bitcoin.it/wiki/Running_Bitcoin
+% JSON-RPC API von Bitcoin Core: https://en.bitcoin.it/wiki/Raw_Transactions#JSON-RPC_API
+% https://bitcoin.org/en/developer-reference#remote-procedure-calls-rpcs

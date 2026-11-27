@@ -1,0 +1,151 @@
+\newcommand{\blattno}{2}
+\newcommand{\bearbeitungszeit}{2 Wochen}
+\newcommand{\abgabe}{Thema: Zufall, Entropie, RNGs und Hash-Funktionen}
+
+\input{preamble.tex}
+%---------------------------------------------------------------------------------------------------------
+\section{Zufallszahlen: Eigenschaften}
+\begin{enumerate}[label=(\alph*)]
+\item{Was sind die Eigenschaften, die von kryptographisch sicheren Zufallszahlen erfüllt werden müssen?}
+\end{enumerate}
+\textbf{Antwort:}\\
+Kapitel 2, Folie 13 ff.
+\begin{itemize}
+  \item {Uniform (Gleichverteilt)}
+  \item {Unvorhersehbar}
+  \item {Nicht zurückrechenbar}
+  \item {Unbeschränkt}
+\end{itemize}
+%---------------------------------------------------------------------------------------------------------
+\section{Entropie: 20-seitiger Würfel, RNG}
+In der Vorlesung wurden zwei Random Nunmber Generatoren (RNGs) mit einem 6-seitigen Würfel als Entropiequelle vorgestellt. In dieser Aufgabe wird ein fairer, 20-seitiger Würfel als Entropiequelle verwendet. Erstellen Sie einen einfachen Algorithmus für einen RNG, der drei Würfe des 20-seitigen Würfels als Entropiequelle benutzt.
+\begin{enumerate}[label=(\alph*)]
+\item{Wieviel Entropie hat ein Wurf eines fairen, 20-seitigen Würfels?}\\
+\textbf{Antwort:} $log_2(20) \approx 4,322$ Sh.
+\item{Geben Sie ihren RNG-Algorithmus als mathematische Formel an.}\\
+\textbf{Antwort:} $RNG(3Wuerfel) = W_1 \vert\vert W_2 \vert\vert W_3$.  
+\item{Was ist der Ausgabe-Wertebereich ihres PRNG?}\\
+\textbf{Antwort:} $X = \{(1_{20},1_{20},1_{20}), ..., (20_{20}, 20_{20}, 20_{20})\}$, $\vert X \vert = 20^{3}$.
+\item{Wie hoch ist die Entropie ihres PRNG?}\\
+\textbf{Antwort:} $3 \cdot log_2(20) \approx 12,966$.
+\item{Schätzen Sie ihren PRNG als gut ein? Warum?}\\
+\textbf{Antwort:} Ja, ist gut. Erhält die Entropie der Würfelwürfe. Gleichverteilung.
+\end{enumerate}
+%---------------------------------------------------------------------------------------------------------
+\section{Entropiequellen und Entropiepools}
+\begin{enumerate}[label=(\alph*)]
+\item{Finden Sie drei weitere Entropiequellen, außer den in der Vorlesung vorgestellten, die als Entropiequellen für Computer genutzt werden könnten.}\\
+\textbf{Antwort:} Siehe Diskussion in der Übungsstunde.
+\item{Diskutieren Sie die Vor-/Nachteile ihrer gefundenen Entropiequellen.}\\
+\textbf{Antwort:} Siehe Diskussion in der Übungsstunde.
+\item{Was sind die Unterschiede zwischen Entropiequellen und Entropiepools?}\\
+\textbf{Antwort:} Kapitel 2, Folie 12
+\end{enumerate}
+%---------------------------------------------------------------------------------------------------------
+\section{Kryptographisch sichere Zufallszahlengeneratoren (CSPRNG)}
+\begin{enumerate}[label=(\alph*)]
+\item{Was sind die algorithmischen Anforderungen an einen CSPRNG (Stichworte reichen aus)?}\\
+\textbf{Antwort:} Die selben wie an sichere Zufallszahlen, siehe Aufgabe 2.1 + Testsuiten.
+\item{Erläutern Sie die beispielhafte, schematische Konstruktionen eines CSPRNG aus der Vorlesung.}\\
+\textbf{Antwort:} Übersicht Kapitel 2, Folie 24. Die Erklärungen für die Bestandteile sind auf den Folie vorher.
+\end{enumerate}
+%---------------------------------------------------------------------------------------------------------
+\section{CSPRNG verwenden, Implementierung}
+Lösen sie die folgende Aufgabe mit einem kleinen Programm in Python3.
+\begin{enumerate}[label=(\alph*)]
+\item{Erzeugen Sie eine kryptographische sichere Zufallszahl mit 256 Bit Länge und geben sie diese in der Konsole in HEX-Kodierung aus.}\\
+\textbf{Antwort:}\\
+In der Python Konsole eingeben:\\
+\texttt{import os}\\
+\texttt{os.urandom(32).hex().upper()}
+\item{Zeigen und erläutern Sie im Praktikum ihren lauffähigen Programmcode.}
+\end{enumerate}
+%---------------------------------------------------------------------------------------------------------
+\section{Taubenschlagprinzip}
+\begin{enumerate}[label=(\alph*)]
+\item{Erläutern Sie das Taubenschlagprinzip in eigenen Worten.}\\
+\textbf{Antwort:} Ist der Definitionsbereich einer Funktion größer als der Wertebereich, müssen Kollisionen auftreten. Die Funktion kann nicht injektiv sein. Kapitel 2, Folie 41: Mehr Tauben als Taubenschläge führt zu Kollisionen.
+\item{Sind Hash-Funktionen surjektiv, injektiv oder bijektiv? Warum?}\\
+\textbf{Antwort:} Nur surjektiv (wahrscheinlich, aber nicht bewiesen). Nicht injektiv (Taubenschlagprinzip), daher auch nicht bijektiv.
+\end{enumerate}
+%---------------------------------------------------------------------------------------------------------
+\section{Geburtstagsparadoxon}
+Sei $f(x)$ eine Hash-Funktion, die auf einen Wertebereich von $0$ bis $2^{1586}$ abbildet. Nutzen Sie das in der Vorlesung vorgestellte Geburtstagsparadoxon um die folgenden zwei Aufgaben zu lösen.
+\begin{enumerate}[label=(\alph*)]
+\item{Wie viele Eingabewerte müssen ausprobiert werden, um mit 50\% Wahrscheinlichkeit eine Kollision zu finden?}\\
+\textbf{Antwort:} $\approx 2^{1586 * \frac{1}{2} + 1}$
+\item{Wie viele Eingabewerte müssen ausprobiert werden, um mit 90\% Wahrscheinlichkeit eine Kollision zu finden?}\\
+\textbf{Antwort:} $\approx 2^{1586 * \frac{1}{2} + 2}$
+\end{enumerate}
+Tip: Es reicht aus, wenn sie die Exponenten zur Basis 2 bestimmen. Nutzen sie die Tabelle und die Anmerkungen auf Folie 43, Kapitel 2.
+%---------------------------------------------------------------------------------------------------------
+\section{Hashfunktionen: Eigenschaften}
+\begin{enumerate}[label=(\alph*)]
+\item{Was sind die vier grundlegenden Eigenschaften von Hashfunktionen?}\\
+\textbf{Antwort:}
+\begin{itemize}
+  \item{$\mathbb{Z}_{2}^* \to \mathbb{Z}_{2}^n$, Einwegfunktion.}
+  \item{Urbildresistenz.}
+  \item{Zweite Urbildresistenz.}
+  \item{Kollisionsresistenz.}
+\end{itemize}
+\item{Warum sind Hash-Funktionen kollisionsresistent und nicht kollisionsfrei? Und warum ist Kollisionsresistenz in der Praxis ausreichend?}\\
+\textbf{Antwort:}
+\begin{itemize}
+  \item{Siehe Taubenschlagprinzip. Kollisionen müssen auftreten.}
+  \item{Es ist praktisch nicht möglich, Kollisionen zu finden, wegen des riesigen Wertebereichs. Siehe Geburtstagsparadoxon.}
+\end{itemize}
+\end{enumerate}
+%---------------------------------------------------------------------------------------------------------
+\section{PRNG-Kongruenzgenerator:\\ Implementierung und Auswertung}
+In dieser Aufgabe implementieren Sie einen einfachen linearen Kongruenzgenerator. Die induktive Definition für den Generator ist:
+\[x_{0} = seed\]
+\[x_{i+1} = a \cdot x_{i} + b \mod m\]
+Im StudIp ist das Grundgerüst (Python3) für Sie zum download hinterlegt (\texttt{Prng.py}).\\
+Der (vorgegebene) Konstruktor \texttt{\_\_init\_\_(self, seed, a, b, m)} erhält den seed und die Parameter $a, b, m$ des Kongruenzgenerators. Mit der Funktion \texttt{reseed(self, seed)} kann der Generator re-seeded werden (zurücksetzen). Die Main-Funktion probiert ihre Implementierung mit $seed = 5$ und $a = 7, b = 12, m = 212$ für die ersten 10 Zahlen aus. Als Test für Ihre Implementierung sollte damit das Zahlenarray \[[47, 129, 67, 57, 199, 133, 95, 41, 87, 197]\] ausgegeben werden.
+\begin{enumerate}[label=(\alph*)]
+\item{Es sind drei Funktionen von Ihnen zu implementieren:\\
+\texttt{getNextNumber(self)}: Gibt die nächste Zufallszahl zurück\\
+\texttt{getArray(self, n)}: Gibt ein "`nächste Zufallszahlen"'-Array der Länge n zurück\\
+\texttt{getPeriodLength(self):} Findet die Länge der Periode des PRNG\\}
+\item{Welche Länge hat die Periode des PRNG mit den obigen Parametern (5, 7, 12, 212)?}\\
+\textbf{Antwort:} Siehe Python-Datei \texttt{Prng\_lsg.py} im Studip. 
+\end{enumerate}
+%---------------------------------------------------------------------------------------------------------
+\section{Merkle–Damgård-Konstruktion}
+Viele Hash-Funktionen basieren auf der Merkle–Damgård-Konstruktion. In der folgenden Abbildung ist das Konstruktionsprinzip ohne die Bezeichnungen der einzelnen Bestandteile dargestellt.
+\begin{figure}[h]
+	\centerline{\includegraphics[scale=0.5]{pics/merkledamgard.pdf}}
+%	\caption{Merkle-Damgard-Konstruktion}
+	\label{fig:merkledamgard}
+\end{figure}
+\begin{enumerate}[label=(\alph*)]
+\item{Ergänzen Sie die fehlenden Bezeichungen in der Abbildung.}\\
+\textbf{Antwort:} Siehe Kapitel 2, Folie 50.
+\item{Beschreiben Sie die, von ihnen eingetragenen Bezeichnungen.}\\
+\textbf{Antwort:}\\
+\begin{itemize}
+  \item{$M$: Zu hashende Nachricht}
+  \item{$M^i$: Nachrichtenblöcke}
+  \item{$\vert M^i \vert = a$: Blocklänge}
+  \item{$f: \mathbb{Z}_{2}^{z+a} \to \mathbb{Z}_{2}^{z}$, komprimierend, kollisionsresistent}
+  \item{$z_i$: Ausgabe von $f$}
+  \item{$z_n$: Berechneter Hashwert der Nachricht $M$}
+  \item{$\vert z_n \vert$: Ausgabelänge der Hashfunktion}
+\end{itemize}
+\item{Nachrichten werden zuerst in Blöcke unterteilt. Dabei wird der letzte Block manchmal aufgefüllt (Padding). In welchen Fällen wird Padding angewendet und warum?}\\
+\textbf{Antwort:}\\
+Padding wird angewendet, wenn $a \cdot n \nmid \vert M \vert$.\\
+Padding wird angewendet, da die Funktion $f$ eine feste Eingabelänge voraussetzt.
+\item{Geben Sie den Definitions- und Wertebereich der Funktion $f$ generisch an.}\\
+\textbf{Antwort:} $f: \{0,1\}^{z+a} \to \{0,1\}^{z}$ oder auch $f: \mathbb{Z}_{2}^{z+a} \to \mathbb{Z}_{2}^{z}$ (Was ihnen lieber ist).
+\item{Welche Eigenschaft sollte die Funktion $f$ erfüllen?}\\
+\textbf{Antwort:} Komprimierend, kollisionsresistent.
+\end{enumerate}
+%\newpage
+%---------------------------------------------------------------------------------------------------------
+\section{Hashfunktionen in Kryptowährungen}
+Hashfunktionen werden an vielen Stellen in kryptographischen Währungen verwendet. Recherchieren Sie für Bitcoin, Ethereum und drei weitere Kryptowährungen ihrer Wahl, welche Hashfunktionen für welche Aufgaben Verwendung finden. Verfolgständigen Sie die Tabelle mit Ihren Recherche-Ergebnissen. Als Beispiel ist für Bitcoin SHA-256d mit der Verwendung für Proof-of-Work schon angegeben.\\ \\
+\textbf{Antwort:} Siehe Diskussion in der Übungsstunde.
+
+\end{document}

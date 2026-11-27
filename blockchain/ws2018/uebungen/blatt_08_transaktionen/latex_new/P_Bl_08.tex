@@ -1,0 +1,119 @@
+\newcommand{\blattno}{8}
+\newcommand{\bearbeitungszeit}{: Bis ins neue Jahr}
+\newcommand{\abgabe}{Thema: Transaktionen}
+
+\input{preamble.tex}
+
+\begin{figure}[h]
+	\centerline{\includegraphics[scale=0.4]{pics/star.png}}
+\end{figure}
+\begin{center}
+Frohe Feiertage und einen guten Rutsch ins neue Jahr.
+\end{center}
+\section{Grundlagen}
+Beantworten Sie folgende Fragen:
+\begin{enumerate}[label=(\alph*)]
+\item {Welche Bestandteile hat eine Bitcoin Transaktion?}
+\item {Was bezweckt die erfolgreiche Ausführung einer Transaktion?}
+\item {Wo wird das Guthaben in Bitcoin aufbewahrt? Wie wird der Besitzer bestimmt?}
+\item {Was ist Script? Können damit alle berechenbare Probleme gelöst werden?}
+\item {Wie ergeben sich die Gebühren für die Ausführung einer Transaktion in Bitcoin?}
+\item {Zusatz-Option: Recherchieren Sie ein Thema zu Transaktionen das nicht, oder nur beiläufig in der Vorlesung vorkam (z.Bsp. Timelocks, SegWit, P2SH, Nulldata). Stellen Sie ihren Kommilitonen ihre Ergebnisse kurz vor (im ersten Praktikum im neuen Jahr).}
+\end{enumerate}
+\section{Stackbasierte Programmiersprache $IntMath$}
+Sei $IntMath$ eine stackbasierte Programmiersprache. Für $IntMath$ sind die folgenden Operationen ($OP\_CODES$) definiert:
+\begin{center}
+\begin{tabular}{|l|l|}
+\hline
+\textbf{OP\_CODE} & \textbf{Aktion} \\
+\hline
+$<Int>$  & Legt einen Integer Wert auf den Stack \\
+\hline
+$ADD$    & Nimmt die oberen zwei Werte vom Stack, \\
+         & addiert diese und legt das Ergebnis auf den Stack \\
+\hline
+$MUL$    & Nimmt die oberen zwei Werte vom Stack, \\ 
+         & multipliziert diese und legt das Ergebnis auf den Stack \\
+\hline
+$EQUAL$  & Nimmt die oberen zwei Werte vom Stack, \\ 
+         & prüft sie auf Gleichheit und legt \\
+         & $True$ (gleich) oder $False$ (ungleich) auf den Stack \\
+\hline
+\end{tabular}
+\end{center}
+Seien zwei $IntMath$-Programme wie folgend erstellt:
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Programm 1} & \textbf{Programm 2} \\
+\hline
+3     & 2 \\
+4     & 8 \\
+MUL   & 2 \\
+7     & MUL \\
+ADD   & 1 \\
+      & ADD \\
+      & ADD \\
+      & EQUAL \\
+\hline
+\end{tabular}
+\end{center}
+\begin{enumerate}[label=(\alph*)]
+\item{Führen Sie die zwei Programme nacheinander auf einem gemeinsamen Stack aus. Simulieren sie hierzu die Ausführung auf Papier. D.h. Zeichen Sie den Stack mit seinem Inhalt nach jedem Programmschritt. Welchen Inhalt hat der Stack am Ende von Programm 2?}
+\end{enumerate}
+\section{Stackbasierte Programmiersprache $SCRIPT$}
+In Bitcoin ist die stackbasierte Programmiersprache $SCRIPT$ integriert. Diese wird in den Input- und Output-Scripten in Transaktionen verwendet. Die $OP\_CODES$ sind im Internet verfügbar \footnote{\url{https://en.bitcoin.it/wiki/Script}}. Seien die folgenden zwei Scripte gegeben:
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Unlocking Script} & \textbf{Locking Script} \\
+\hline
+<Signature>     & DUP \\
+<Public Key>    & HASH160 \\
+                & <Public Key hash> \\
+                & EQUALVERIFY \\
+                & CHECKSIG \\
+\hline
+\end{tabular}
+\end{center}
+Wie in der vorherigen Aufgabe werden die beiden Scripte nacheinander auf einem gemeinsamen Stack ausgeführt (Das ist in Bitcoin leicht anders, macht aber für dieses Beispiel nichts).
+\begin{enumerate}[label=(\alph*)]
+\item{Finden Sie heraus, welche Funktion diese beiden Scripte in einer Transaktion haben.}
+\item{Simulieren Sie die Ausführung (wie in der vorherigen Aufgabe).}
+\item{Wie nennt man die Kombination dieser beiden Scripte in Bitcoin?}
+\end{enumerate}
+\section{Implementierung}
+Diese Aufgabe ist eine Fortführung der Schlüssel- und Adresserzeugung aus den vorherigen Übungsblättern. Ziel dieser Aufgabe ist die Erstellung einer gültigen, signierten Transaktion für das Bitcoin Testnet. Diese Transaktion kann dann an einen, von uns bereitgestellten, Bitcoin Testnet Knoten zur Ausführung übermittelt werden.\\ \\
+\textbf{Voraussetzungen:}
+\begin{itemize}
+\item{Eine gültige Bitcoinadresse im Testnet mit privatem und öffentlichen Schlüssel}
+\item{Guthaben auf dieser Adresse (in UTXOs), siehe Aufgaben 7.4 f) und g)}
+\item{Python3 library "`bitcoinlib"' \footnote{\url{https://bitcoinlib.readthedocs.io/en/latest/}} (Installationshinweise beachten)}
+\end{itemize} 
+\textbf{Beschreibung:}\\
+Die library "`bitcoinlib"' enthält die Klasse \texttt{Transaction()}\footnote{\url{https://bitcoinlib.readthedocs.io/en/latest/source/bitcoinlib.transactions.html}}. Der Konstruktor benötigt nur die Angabe des Bitcoin-Netzwerks (\texttt{network = testnet}). Die leere Transaktion wird dann nacheinander mit inputs und outputs befüllt. Hierzu sind die Methoden \texttt{add\_input()} und \texttt{add\_output()} anzuwenden. Das Signieren der inputs erfolgt mit der methode \texttt{sign()} unter Verwendung des privaten Schlüssels. Abschliessend wird die Transaktion serialisiert (\texttt{raw()}) und an einen Bitcoin Knoten zur Ausführung übertragen. Die einzelnen Schritte sind als Unteraufgaben weiter unten beschrieben. Sorgen Sie sich nicht um die Anzahl der Aufgabenschritte (a-i). Viele davon sind nur eine einzige (und sehr einfache) Zeile Code.\\ \\
+\textbf{Vorbereitungen:}\\
+Zur Erstellung der Transaktion benötigen Sie einige Daten. Wir empfehlen, diese Daten vorher zu sammeln und in einer Textdatei "`griffbereit"' zu haben.
+\begin{itemize}
+\item{Bitcoinadresse aus dem Testnet und zugehöriger privater Schlüssel.}
+\item{Auszugebende UTXOs mit deren Indexnummern und Beträgen. Zugehörige Transaktions-Hashes (Aus Blockexplorer-Webseite kopieren).}
+\item{Weitere Bitcoinadresse (Testnet) als Empfänger für Guthaben.}
+\end{itemize}
+\textbf{Arbeitsschritte:}
+\begin{enumerate}[label=(\alph*)]
+\item{\textbf{Transaktion: }Erzeugen einer leeren Transaktion für das Bitcoin Testnet.}
+\item{\textbf{Inputs: }Befüllen der Transaktion mit mindestens einem input (\texttt{add\_input()}). Sie benötigen nur die Parameter \texttt{prev\_hash}, \texttt{output\_n} und \texttt{value}. Beachten Sie, dass der Parameter \texttt{value} als Eingabe Satoshis erwartet. Ein eigenes Script muss nicht angegeben werden. Es wird automatisch ein $P2PKH$ Script erstellt.}
+\item{\textbf{Outputs: }Befüllen der Transaktion mit mindestens einem output (\texttt{add\_output()}). Sie benötigen nur die Parameter \texttt{value} und \texttt{address}. Beachten Sie, dass der Parameter \texttt{value} als Eingabe Satoshis erwartet. Vergessen Sie nicht die Rücküberweisung (Wechselgeld) und die Transaktionsgebühr (Transactionfee).}
+\item{\textbf{Signieren: }Signieren der Transaktions-inputs mit dem privaten Schlüssel. Die Methode \texttt{sign()} erwartet nur die zwei Parameter \texttt{keys} und \texttt{tid}. Für jeden input muss die \texttt{sign}-methode eigens aufgerufen werden.}
+\item{\textbf{Update: }Updaten der Transaktion mit den Methoden \texttt{estimate\_size()}, \\ \texttt{update\_totals()} und \texttt{verify()}. Die Methoden benötigen keine Parameter.}
+\item{\textbf{Anzeigen: }Anzeigen der fertigen Transaktion mit \texttt{info()}. Kontrollieren Sie, ob alle Daten korrekt sind. Hinter jedem input muss die Angabe \texttt{valid} für die Signatur stehen.}
+\item{\textbf{Serialisieren: }Serialisieren der fertigen Transaktion mit der Methode \texttt{raw().hex()} als Hex-String.}
+\item{\textbf{Speichern und ausführen: }Sie können die serialisierte Transaktion mit den folgenden Codezeilen als Datei abspeichern.
+\begin{lstlisting}
+with open("ser_transaction", 'w') as transaction_file:
+  transaction_file.write(tx_ser)}
+\end{lstlisting}
+Im StudIP ist eine kleine Pythondatei (\texttt{send\_raw\_tx.py}) für Sie hinterlegt. Diese liest die serialisierte Transaktion aus der Datei und übermittelt sie an unseren Bitcoin-Testnet Knoten. Wenn ihre Transaktion erfolgreich ausgeführt wurde, können Sie diese kurze Zeit später in einem Blockexplorer ansehen.}
+\item{\textbf{Zusatz-Option: } Schreiben Sie mit einem eigenen \texttt{NULLDATA} Output-Script einen beliebigen Text mit in die Transaktion. Eine Anleitung gibt es hier \footnote{\url{http://coineva.com/use-nulldata-to-send-blockchain-messages.html}}. Sie müssen dazu kein Wallet (wie in der Anleitung) erstellen. Sie können statt dessen das \texttt{lock\_script} auch einfach mit der Methode \texttt{add\_output()} verwenden.}
+\end{enumerate}
+\end{document}

@@ -1,0 +1,47 @@
+\newcommand{\blattno}{11}
+\newcommand{\bearbeitungszeit}{1 Woche}
+\newcommand{\abgabe}{Thema: Light-Clients}
+
+\input{preamble.tex}
+
+%\textcolor{orange}{ORANGE: Für Bachelor 10cp}\\
+%\textcolor{red}{RED: Für Master}
+
+\section{Grundlagen}
+Lösen Sie folgende Aufgaben:
+
+\begin{enumerate}[label=(\alph*)]
+\item Was ist ein \glqq Merkle Trie\grqq\ und wie wird dieser aufgebaut?
+\item Was ist ein \glqq Merkle Proof\grqq\ und wie funktioniert dieser?
+\item Was ist ein \glqq Merkle Path\grqq ?
+\item Was ist ein \glqq Bloom Filter\grqq\ und wofür benötigt man diesen?
+\item Was ist \glqq Simple Payment Verification\grqq\ (SPV) und wie funktioniert es?
+\item Wenn $n$ Transaktionen in einem Block enthalten sind, wie lang ist dann der Merkle Path?
+\end{enumerate}
+
+\section{Implementierung}
+Light Clients müssen in der Lage sein verifizieren zu können, ob eine Transaktion in der Blockchain enthalten ist. Allerdings haben sie keine vollständige Blockchain lokal zur Verfügung. Diese Clients haben eine auf Block Header reduzierte Blockchain, was u.A. bedeutet das konkrete Listen inkludierter Transaktionen nicht vorhanden sind. Um zu prüfen ob eine Transaktion in einem Block enthalten ist, führen sie einen Merkle-Proof durch. Dafür senden sie zunächst eine verschleierte Anfrage an die Peers, zu denen sie verbunden sind. Daraufhin empfangen sie für einen Merkle-Proof notwendige Transaktion-IDs und die Blocknummer in der diese enthalten sind. Mit diesen Informationen ist der light Client in der Lage den Merkle-Path zu rekonstruieren und mit Hilfe des geeigneten Block Headers zu prüfen, ob die angefragte Transaktion tatsächlich in der Blockchain enthalten ist.\\ Ihre Aufgabe ist zu prüfen, ob ihre zuvor an das Netzwerk versandte Transaktion aus Aufgabe 7 (oder alternativ eine beliebige Transaktion aus der Blockchain) in einem Block inkludiert wurde, wobei Sie nur einen Block Header und die notwendigen Transaktion-IDs für einen Merkle-Proof zur Verfügung haben. Dieser Aufgabe wurde eine Python-Biblothek \glqq btc\_lightclient.py\grqq\ hinzugefügt. Mit Hilfe dieser können Sie sich den Block Header, in deren zugehörigen Block die angegebene Transaktion enthalten ist, zusenden lassen. Zusätzlich übermittelt die Bibliothek einen Liste von Traskation-IDs, mit Hilfe derer Sie einen Merkle-Proof durchführen können. Weiterhin ist eine Python-Bibliothek mit dem Namen \glqq merkle.py\grqq\ hinzugefügt worden, die neben der \glqq MerkleTree\grqq\ Klasse (für die Lösung dieser Aufgabe irrelevant) einige Hilfreiche Funktionen enthält. Mit dem Merkle-Root innerhalb des Block Headers und der Liste der Transaktionen können Sie verifizieren, ob die Transaktion tatsächlich in der Blockchain, genauer in jenem Block von dem Sie den Block Header erhalten haben, enthalten ist. Die Python-Bilbiothek \glqq python-bitcoinrpc\grqq\ wird hierbei benötigt, um den Blockheader zu erhalten. Installieren Sie diese mit pip, falls dies noch nicht geschehen ist.\\
+Füllen Sie die Funktion \texttt{isTransactionIncluded(txid)} in \glqq lightclient.py\grqq\ mit Code aus, welche einen Merkle-Proof erzeugen soll. Gehen Sie dabei folgendermaßen vor:
+\begin{enumerate}[label=(\alph*)]
+\item Rufen Sie \texttt{get\_proof\_list(rpc, txid)} auf. Sie erhalten eine Liste die folgendermaßen strukturiert ist:
+\begin{verbatim}
+[
+    block_header, 
+    [
+        {"pos": "Position von tx_0", "tx": "Hash von tx_0"},
+        ...
+        {"pos": "Position von tx_n", "tx": "Hash von tx_n"}
+    ]
+]
+\end{verbatim}
+\item Abbildung \ref{fig:merkletrie} zeigt einen exemplarischen Merkle Trie, an Hand dessen die Bedeutung der Elemente eindeutig erkennbar sein sollte.
+\begin{figure}[!h]
+	\centerline{\includegraphics[scale=0.6]{pics/merkletrie.pdf}}
+	\caption{Exemplarischer Merkle Trie}
+	\label{fig:merkletrie}
+\end{figure}
+\item Führen Sie mit Hilfe der Liste den Merkle-Proof durch. Geben Sie \glqq True\grqq\ zurück wenn der rekonstruierte Merkle-Root dem Merkle-Root aus dem Block Header entspricht.
+\end{enumerate}
+
+\end{document}
+

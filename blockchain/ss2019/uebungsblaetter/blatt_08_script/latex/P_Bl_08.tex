@@ -1,0 +1,119 @@
+\newcommand{\blattno}{8}
+\newcommand{\bearbeitungszeit}{1 Woche}
+\newcommand{\abgabe}{Thema: SCRIPT}
+
+\input{preamble.tex}
+
+\section{Grundlagen}
+Beantworten Sie folgende Fragen:
+\begin{enumerate}[label=(\alph*)]
+    \item Was ist SCRIPT? Können damit alle berechenbare Probleme gelöst werden?
+    \item Was bewirkt die erfolgreiche Ausführung eines SCRIPT Programms?
+    \item Wofür wird das Ergebnis der SCRIPT Ausführung in Bitcoin benötigt?
+    \item Erläutern Sie die Opcodes OP\_VERIFY und OP\_CHECKSIG.
+    \item Wie werden in SCRIPT Elemente mit mehr als 75 Bytes auf den Stack gepusht?
+    \item Welche Standard Skripte in SCRIPT sind ihnen bekannt?
+    \item Warum wird mittlerweile P2PKH verwendet, und nicht mehr P2PK?
+    \item Beschreiben Sie die Idee von Multisignatur Skripten.
+\end{enumerate}
+
+
+\section{Locking und Unlocking scripts}
+Seien die folgenden zwei Programme in SCRIPT gegeben:
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Unlocking Script} & \textbf{Locking Script} \\
+\hline
+<Signature>     & DUP \\
+<Public Key>    & HASH160 \\
+                & <Public Key hash> \\
+                & EQUALVERIFY \\
+                & CHECKSIG \\
+\hline
+\end{tabular}
+\end{center}
+\begin{enumerate}[label=(\alph*)]
+\item{Welche Standartfunktionalität haben diese beiden Scripte in Bitcoin?}
+\item{Simulieren Sie die Ausführung auf einem Stack (in Bildern, wie in der Vorlesung).}
+\item{Wie nennt man die Kombination dieser beiden Scripte in Bitcoin?}
+\end{enumerate}
+
+\section{Deserialisierungen}
+Gegeben seien zwei serialisierte Transaktionen $A$ und $B$. Diese finden sie auch in der Textdatei \texttt{txab.txt} im StudIP.\\ \\
+Serialisierte Transaktion A:\\
+\texttt{
+01000000015c79a523a0c77fa579485947491a8ac765a0b326a755e58c048ddc\\
+2ee1b7f7d7010000006b483045022100cbb473fc6f540e55164d95969ce4c511\\
+9d484a50ef08c70ae83a9551e83b09c002205b1bfe5fc179de03c8a4d2937e25\\
+cf948295ad5fe850a1b95aa7509a1ecb9f44012102d575ec5ed5815b3cbf65d5\\
+4c896e5aca2b2ad42bbd810308d5d86fe66c1c7365ffffffff0200e1f5050000\\
+000017a91479d1cfd33430126c275fab44e940e30ef693ff15878087c2260000\\
+00001976a91463475fc6f7e88bf42c04485b19141953f2f7b2cf88ac00000000}\\ \\
+Serialisierte Transaktion B:\\
+\texttt{
+01000000014ec70ac321ed1a72da0b0fa39174dcadd63b63df1b187b385cc848\\
+344955023c010000006b483045022100df685c927326fb7c72c63cb45a50cb07\\
+dd9de279b183055b51edbc5669e2d7a20220227c010f208b1c5502da49215cf3\\
+745fdf9d96e8787191daccae18dcbc81fb36012102d575ec5ed5815b3cbf65d5\\
+4c896e5aca2b2ad42bbd810308d5d86fe66c1c7365ffffffff027060c2260000\\
+00001976a91463475fc6f7e88bf42c04485b19141953f2f7b2cf88ac00000000\\
+000000001b6a20204853524d20424c4f434b434841494e544543482032303139\\
+00000000}
+\begin{enumerate}[label=(\alph*)]
+    \item Bestimmen (extrahieren) Sie die Bytefolge des Locking script aus\\Transaktion A, Tx Out Nr. 1.
+    \item Dekodieren Sie das Locking script zu Instruktionen (Opcodes + Elemente).
+    \item Bestimmen (extrahieren) Sie die Bytefolge des Unlocking script aus\\ Transaktion B, Tx In Nr. 0.
+    \item Dekodieren Sie das Unlocking script zu Instruktionen (Opcodes + Elemente).
+    \item Welchem Skripttyp entsprechen die Locking-/Unlocking scripts?
+    \item An welchen Public Key wurde hier Guthaben transferiert? 
+    \item Wieviel Guthaben ist für diesen Public Key im Moment verfügbar (UTXO-Menge)? 
+\end{enumerate}
+
+
+\section{OP\_RETURN}
+Mit dem Opcode OP\_RETURN können bis zu 80 Bytes beliebige Daten in einer Transaktion gespeichert werden.
+\begin{enumerate}[label=(\alph*)]
+    \item Welcher Text ist in der Bitcoin-Testnet Transaktion mit der Tx Id\\
+    \texttt{a69233c572bcf3d239a85e93f6791e6662291573c0f63c1018bf74e734db9204}\\
+    gespeichert?
+    \item Überlegen Sie sich eine, aus ihrer Sicht sinnvolle Anwendung für OP\_RETURN und erläutern Sie diese Idee in wenigen Sätzen im Praktikum.
+    \item Welche Missbrauchsmöglichkeiten sehen Sie in der Verwendung von OP\_RETURN? Entwicklen Sie einen Standpunkt für eine kleine Diskussion im Praktikum.    
+\end{enumerate}
+
+
+\section{Implementierung}
+Diese Aufgabe ist eine Fortführung der Schlüssel- und Adresserzeugung aus den vorherigen Übungsblättern. Ziel dieser Aufgabe ist die Erstellung einer gültigen, signierten Transaktion für das Bitcoin Testnet. Diese Transaktion kann dann an einen, von uns bereitgestellten, Bitcoin Testnet Knoten zur Ausführung übermittelt werden.\\ \\
+\textbf{Voraussetzungen:}
+\begin{itemize}
+\item{Eine gültige Bitcoinadresse im Testnet mit privatem und öffentlichen Schlüssel}
+\item{Guthaben auf dieser Adresse (in UTXOs), siehe Aufgaben 7.4 f) und g)}
+\item{Python3 library "`bitcoinlib"' \footnote{\url{https://bitcoinlib.readthedocs.io/en/latest/}} (Installationshinweise beachten)}
+\end{itemize} 
+\textbf{Beschreibung:}\\
+Die library "`bitcoinlib"' enthält die Klasse \texttt{Transaction()}\footnote{\url{https://bitcoinlib.readthedocs.io/en/latest/source/bitcoinlib.transactions.html}}. Der Konstruktor benötigt nur die Angabe des Bitcoin-Netzwerks (\texttt{network = testnet}). Die leere Transaktion wird dann nacheinander mit inputs und outputs befüllt. Hierzu sind die Methoden \texttt{add\_input()} und \texttt{add\_output()} anzuwenden. Das Signieren der inputs erfolgt mit der methode \texttt{sign()} unter Verwendung des privaten Schlüssels. Abschliessend wird die Transaktion serialisiert (\texttt{raw()}) und an einen Bitcoin Knoten zur Ausführung übertragen. Die einzelnen Schritte sind als Unteraufgaben weiter unten beschrieben. Sorgen Sie sich nicht um die Anzahl der Aufgabenschritte (a-i). Viele davon sind nur eine einzige (und sehr einfache) Zeile Code.\\ \\
+\textbf{Vorbereitungen:}\\
+Zur Erstellung der Transaktion benötigen Sie einige Daten. Wir empfehlen, diese Daten vorher zu sammeln und in einer Textdatei "`griffbereit"' zu haben.
+\begin{itemize}
+\item{Bitcoinadresse aus dem Testnet und zugehöriger privater Schlüssel.}
+\item{Auszugebende UTXOs mit deren Indexnummern und Beträgen. Zugehörige Transaktions-Hashes (Aus Blockexplorer-Webseite kopieren).}
+\item{Weitere Bitcoinadresse (Testnet) als Empfänger für Guthaben.}
+\end{itemize}
+\textbf{Arbeitsschritte:}
+\begin{enumerate}[label=(\alph*)]
+\item{\textbf{Transaktion: }Erzeugen einer leeren Transaktion für das Bitcoin Testnet.}
+\item{\textbf{Inputs: }Befüllen der Transaktion mit mindestens einem input (\texttt{add\_input()}). Sie benötigen nur die Parameter \texttt{prev\_hash}, \texttt{output\_n} und \texttt{value}. Beachten Sie, dass der Parameter \texttt{value} als Eingabe Satoshis erwartet. Ein eigenes Script muss nicht angegeben werden. Es wird automatisch ein $P2PKH$ Script erstellt.}
+\item{\textbf{Outputs: }Befüllen der Transaktion mit mindestens einem output (\texttt{add\_output()}). Sie benötigen nur die Parameter \texttt{value} und \texttt{address}. Beachten Sie, dass der Parameter \texttt{value} als Eingabe Satoshis erwartet. Vergessen Sie nicht die Rücküberweisung (Wechselgeld) und die Transaktionsgebühr (Transactionfee).}
+\item{\textbf{Signieren: }Signieren der Transaktions-inputs mit dem privaten Schlüssel. Die Methode \texttt{sign()} erwartet nur die zwei Parameter \texttt{keys} und \texttt{tid}. Für jeden input muss die \texttt{sign}-methode eigens aufgerufen werden.}
+\item{\textbf{Update: }Updaten der Transaktion mit den Methoden \texttt{estimate\_size()}, \\ \texttt{update\_totals()} und \texttt{verify()}. Die Methoden benötigen keine Parameter.}
+\item{\textbf{Anzeigen: }Anzeigen der fertigen Transaktion mit \texttt{info()}. Kontrollieren Sie, ob alle Daten korrekt sind. Hinter jedem input muss die Angabe \texttt{valid} für die Signatur stehen.}
+\item{\textbf{Serialisieren: }Serialisieren der fertigen Transaktion mit der Methode \texttt{raw().hex()} als Hex-String.}
+\item{\textbf{Speichern und ausführen: }Sie können die serialisierte Transaktion mit den folgenden Codezeilen als Datei abspeichern.
+\begin{lstlisting}
+with open("ser_transaction", 'w') as transaction_file:
+  transaction_file.write(tx_ser)}
+\end{lstlisting}
+Im StudIP ist eine kleine Pythondatei (\texttt{send\_raw\_tx.py}) für Sie hinterlegt. Diese liest die serialisierte Transaktion aus der Datei und übermittelt sie an unseren Bitcoin-Testnet Knoten. Wenn ihre Transaktion erfolgreich ausgeführt wurde, können Sie diese kurze Zeit später in einem Blockexplorer ansehen.}
+\item{\textbf{Zusatz-Option: } Schreiben Sie mit einem eigenen \texttt{NULLDATA (OP\_RETURN)} Output-Script einen beliebigen Text mit in die Transaktion. Eine Anleitung gibt es hier \footnote{\url{http://coineva.com/use-nulldata-to-send-blockchain-messages.html}}. Sie müssen dazu kein Wallet (wie in der Anleitung) erstellen. Sie können statt dessen das \texttt{lock\_script} auch einfach mit der Methode \texttt{add\_output()} verwenden.}
+\end{enumerate}
+\end{document}

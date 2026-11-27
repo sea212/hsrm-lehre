@@ -1,0 +1,59 @@
+\newcommand{\blattno}{6}
+\newcommand{\bearbeitungszeit}{1 Woche}
+\newcommand{\abgabe}{Thema: Datenstrukturen, Kodierungen}
+
+\input{preamble.tex}
+\section{Merkle-Trees}
+Sei ein Merkle Tree mit den folgenden zwei Funktionen definiert:
+\begin{itemize}
+\item{Die Hashfunktion: $h(x) = ((x + 673) \cdot 11) \mod 379$}
+\item{Die Verknüpfung: $x_{ab} = x_{a} \cdot 1000 + x_{b}$}
+\end{itemize}
+In den Blättern des Merkle Tree soll die folgende Liste von Daten (Dezimalzahlen) enthalten sein:
+\[Daten = [501, \ 693,\ 215,\ 371,\ 159,\ 402,\ 913,\ 489]\]
+\textbf{Beispielberechnung:}\\
+Für die ersten zwei Datenelemente ist die Berechnung hier vorgegeben:
+\begin{itemize}
+\item{Hash des ersten Blatts:  $h_{0}(501) = ((501 + 673) \cdot 11) \mod 379 = 28$}
+\item{Hash des zweiten Blatts: $h_{1}(693) = ((693 + 673) \cdot 11) \mod 379 = 245$}
+\item{Verknüpfung der zwei Blätter: $x_{01} = 28 \cdot 1000 + 245 = 28245$}
+\item{Hash der Verknüpfung: $h_{01}(x_{01}) = ((28245 + 673) \cdot 11) \mod 379 = 117$}
+\end{itemize}
+\begin{figure}[h]
+	\centerline{\includegraphics[scale=0.4]{pics/mt_example.pdf}}
+  \caption{Berechnungsbeispiel im Merkle Tree}
+  \vspace{-0.3cm}
+\end{figure}
+\begin{enumerate}[label=(\alph*)]
+\item{Berechnen Sie den Roothash des Merkle Tree ($h_{01234567}$). Sie können diese Aufgabe wahlweise mit Papier, Stift und Taschenrechner oder mit einem Pythonprogramm lösen.}
+\item{Zur Verifizierung des Datenelements $x_{5}= 402$ auf Vorhandensein wird nicht der vollständige Merkle Tree benötigt. Welche Werte (Knoten) aus dem Baum reichen hierzu aus (der sogenannte Verifikationspfad)?}
+\end{enumerate}
+\newpage \noindent
+\textbf{Bemerkungen:}
+\begin{itemize}
+\item{Es werden im ganzen Merkle Tree nur Dezimalzahlen verwendet. Sie benötigen daher keine Zahlenkonvertierungen.}
+\item{Die Hashfunktion ist nicht kryptographisch sicher. Das stört aber für das Beispiel nicht.}
+\end{itemize}
+\section{BASE58 und BASE58Check}
+\begin{enumerate}[label=(\alph*)]
+\item{Kodieren Sie die Bytefolge \texttt{07 E4 41 0B} (HEX) in eine BASE58 Zeichenfolge.}
+\item{Welche der folgenden Zeichenfolgen sind gültige BASE58Check Folgen? Warum sind die anderen nicht gültig?\\ \\
+\texttt{1N3wp!rdN53g+QHdPPVNeR/7GKo57-bsC0}\\   % Nicht erlaubte Zeichen
+\texttt{1N3wprdN53grAQHPVNe1Rk7GKo57bsCQ}\\     % Zu kurz und Checksumme falsch
+\texttt{1N3wphrdN53grQHdPPVNeRk7GKo57YbsCQ}\\   % Gültig !
+\texttt{1N3wphrdN53grAQHdPPVNe1Rk7GKo57YbsCQ}\\ % Zu lang und Checksumme falsch
+}
+\end{enumerate}
+\section{Blockchain Datenstruktur}
+Sei für diese Aufgabe eine Blockchain eine Datenstruktur, wie auf Folie 11 (Kapitel 4) der Vorlesung angegeben:
+\begin{figure}[h]
+	\centerline{\includegraphics[scale=0.3]{pics/hashlinkedlist.pdf}}
+  \caption{Einfache Blockchain}
+  \label{blockchainsimple}
+\end{figure}\\
+Als Beispiel stellen wir uns ein Unternehmen und seine Buchhaltungsdaten vor. Die Buchhaltung bestehe aus Zahlungstransaktionen mit Geld-Ein- und Ausgängen. Das Unternehmen hat seine Buchhaltung bisher in einer Standard-Datenbank auf einem einzelnen Server, der nicht ans Internet angebunden ist.
+\begin{enumerate}[label=(\alph*)]
+\item{Das Unternehmen ersetzt die Datenbank durch eine Blockchain (wie Abbildung \ref{blockchainsimple}) auf diesem einzelnen Server. Welche Vor- und Nachteile ergeben sich dadurch im Bezug auf Unveränderlichkeit der Buchhaltungsdaten?}
+\item{Nach der Umstellung auf eine Blockchain publiziert das Unternehmen alle 100 Blöcke den aktuellen Blockhash in einer bekannten, weit verbreiteten Zeitung. Was ändert sich dadurch im Bezug auf die Unveränderlichkeit der Buchhaltungsdaten?}
+\end{enumerate}
+\end{document}

@@ -1,0 +1,78 @@
+\newcommand{\blattno}{7}
+\newcommand{\bearbeitungszeit}{1 Woche}
+\newcommand{\abgabe}{Thema: Transaktionen}
+
+\input{preamble.tex}
+
+\section{Grundlagen}
+\begin{enumerate}[label=(\alph*)]
+    \item Nennen Sie die Bestandteile einer Bitcoin Transaktion.
+    \item Was bedeutet es, dass die Tx Fee "`implizit"' enthalten ist?
+    \item Welche Aussagen können Sie über die Höhe der Tx Fee treffen?
+    \item Was enthält die UTXO-Menge einer Bitcoin Adresse?
+    \item Welche Schritte sind notwendig um das aktuelle Bitcoin Guthaben eines Benutzers zu ermitteln?
+    \item Warum sind Tx Ids nicht explizit (also als Datenfeld) in Transaktionen enthalten?
+    \item Welche Funktion haben Locking- und Unlocking scripts in Transaktionen?
+\end{enumerate}
+\section{Transaktionsgebühr und Wechselgeld}
+In dieser Aufgabe geht es um die Erstellung einer Transaktion mit den enthaltenen Werten.\\
+Locking und Unlocking scripts werden für diese Aufgabe nicht benötigt.
+
+Gegeben sind die folgenden Angaben:
+\begin{itemize}
+    \item Es soll eine Transaktion für die \textbf{Bitcoin-Testnetz Adresse}\\
+          \texttt{muJj1PNzni4RAR8WcFJeiKnRkGmwg45xa8}\\
+          erzeugt werden.
+    \item \textbf{Inputs:} Außer dem Folgenden UTXO sollen alle anderen UTXOs der oben genannten Adresse für die Transaktionen verwendet werden:
+    \begin{itemize}
+        \item Nicht zu verwendender UTXO:
+        \item Txid:\\ \texttt{4a6c3ad978a32e6a3f6f02498f926edba10da08b43508068e853b167616ba915}
+        \item Output index (vout): \texttt{1}\\  
+    \end{itemize}
+    \item \textbf{Outputs:} In der Transaktion sollen zwei Outputs enthalten sein:
+    \begin{itemize}
+        \item Der erste Output soll den Wert 0,025 BTC enthalten.
+        \item Der zweite Output soll für das Wechselgeld verwendet werden.
+    \end{itemize}
+    \item \textbf{Tx Fee:} Die Transaktionsgebühr wird aus dem Durchschnitt der Tx Fees der letzten 5 Blocks berechnet.
+    \item Die Tx Fees der letzten 5 Blöcke sind: \{153, 142, 160, 145, 185\} in $\frac{Satoshi}{Byte}$.
+    \item Nehmen sie als Größe der gesamten Transaktion 460 Bytes an.
+\end{itemize}
+
+\begin{enumerate}[label=(\alph*)]
+    \item Ermitteln Sie die zu verwendenden UTXOs der angegebenen Adresse mit einem Blockexplorer ihrer Wahl (Achtung: Bitcoin-Testnet!).
+    \item Berechnen sie die Transaktionsgebühr (Tx Fee).
+    \item Wie hoch ist der Wert des Wechselgeld Outputs?
+    \item Zeichnen Sie eine Darstellung der Transaktion mit den Werten aller Inputs, Outputs und der Tx Fee.
+\end{enumerate}
+
+\section{Rückverfolgung von Bitcoins}
+Führen Sie eine Recherche im Bitcoin Netzwerk durch. Starten Sie mit dem folgenden Transaktions Output aus dem Bitcoin-Mainnet:\\
+\\
+\textbf{Transaktions Output (Tx Out):}\\
+Tx Id: \texttt{de18928ebcb8d6a3167be0ee0367652ade1148b5034df5cbf8d7d65795eb7f63}\\
+Output Index (vout): \texttt{1}
+
+\begin{enumerate}[label=(\alph*)]
+    \item Welchen Wert hat dieser Tx Out?
+    \item Wurde der Output schon ausgegeben?
+    \item In welchem Block (Nummer oder Tx Id) wurden die, im Tx Out enthaltenen Bitcoin erzeugt (generiert)?
+\end{enumerate}
+Hinweise:
+\begin{itemize}
+    \item Verwenden Sie einen Online Blockexplorer für ihre Recherche.
+    \item Achtung: Bitcoin-Mainnet!
+    \item Die meisten Blockexplorer können Transaktionen auch als JSON darstellen.
+\end{itemize}
+
+
+\section{Versions- und Locktime-Felder}
+In der Vorlesung Kapitel 6, Teil 1 ist auf Folie 24 die JSON-Darstellung einer Transaktion abgebildet. Ganz oben stehen die zwei Datenfelder \texttt{version} und \texttt{locktime}. Diese wurden in der Vorlesung nicht besprochen. Starten Sie eine eigene Recherche zu diesen beiden Feldern.
+\begin{enumerate}[label=(\alph*)]
+    \item Bringen Sie ihre Quellen mit in die Praktikumsstunde (Weblinks, Buchangaben, etc.).
+    \item Kann im Feld \texttt{version} auch eine andere Zahl als "`1"' stehen? Wenn ja, welche anderen Zahlen und wofür?
+    \item Wofür war das Feld \texttt{locktime} ursprünglich (von Satoshi Nakamoto) gedacht und warum konnte es dafür nicht verwendet werden?
+    \item Wofür wird das Feld \texttt{locktime} Heute verwendet und mit welchem Bitcoin Improvement Proposal (BIP) wurde diese Funktionalität eingeführt?
+\end{enumerate}
+
+\end{document}
